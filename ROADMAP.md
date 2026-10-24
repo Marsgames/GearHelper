@@ -6,7 +6,7 @@ Version actuelle : **3.3.17**
 
 ## Versions à venir
 
-### 3.3.18 — Commandes slash
+### 3.3.18 — Commandes slash ✅
 
 - Réintroduction des commandes `/gh` pour accéder aux options sans ouvrir l'interface
 - Commandes de base : `/gh config`, `/gh debug`, `/gh reset`

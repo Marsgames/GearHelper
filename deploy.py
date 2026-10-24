@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""
+CurseForge uploader for GearHelper (mono-repo).
+
+Packages and uploads one or more addons from this mono-repo to CurseForge.
+
+USAGE
+-----
+Upload all addons:
+    python deploy.py
+
+Upload a specific addon:
+    python deploy.py --addon GearHelper
+    python deploy.py --addon GH_Social
+    python deploy.py --addon GH_Utils
+
+Dry-run (builds zips, prints what would be uploaded, no HTTP call):
+    python deploy.py --dry-run
+
+CF_PUBLIC_API_TOKEN must be set as an environment variable.
+Project IDs (hardcodés dans ADDONS, overridables via env vars) :
+  GearHelper  : 101055   (CF_PROJECT_ID_GEARHELPER)
+  GH_Utils    : 948634   (CF_PROJECT_ID_GH_UTILS)
+  GH_Social   : 1623680  (CF_PROJECT_ID_GH_SOCIAL)
+"""
+
+import argparse
+import io
+import json
+import os
+import re
+import ssl
+import zipfile
+
+# ── SSL ───────────────────────────────────────────────────────────────────────
+
+def _ssl_ctx() -> ssl.SSLContext:
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        pass
+    if os.path.exists("/etc/ssl/cert.pem"):
+        return ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+    return ssl.create_default_context()
+
+_SSL_CTX = _ssl_ctx()
+
+# ── Constants ─────────────────────────────────────────────────────────────────
+
+CF_BASE_URL = "https://wow.curseforge.com"
+CF_GAME_VERSION_TYPE_RETAIL = 517
+
+# CurseForge project IDs — set via env vars or edit here
+ADDONS = {
+    "GearHelper": {
+        "toc":        "GearHelper/GearHelper.toc",
+        "root":       "GearHelper",
+        "cf_project": int(os.environ.get("CF_PROJECT_ID_GEARHELPER", "101055")),
+    },
+    "GH_Utils": {
+        "toc":        "GH_Utils/GH_Utils.toc",
+        "root":       "GH_Utils",
+        "cf_project": int(os.environ.get("CF_PROJECT_ID_GH_UTILS", "948634")),
+    },
+    "GH_Social": {
+        "toc":        "GH_Social/GH_Social.toc",
+        "root":       "GH_Social",
+        "cf_project": int(os.environ.get("CF_PROJECT_ID_GH_SOCIAL", "1623680")),
+    },
+}
+
+REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# ── Token ─────────────────────────────────────────────────────────────────────
+
+def _cf_token() -> str:
+    import urllib.request
+    token = os.environ.get("CF_PUBLIC_API_TOKEN")
+    if not token:
+        raise RuntimeError(
+            "CF_PUBLIC_API_TOKEN not set.\n"
+            "  export CF_PUBLIC_API_TOKEN=your_token_here"
+        )
+    return token
+
+# ── .toc helpers ──────────────────────────────────────────────────────────────
+
+def _read_toc_field(toc_path: str, field: str) -> str:
+    with open(toc_path) as f:
+        for line in f:
+            m = re.match(rf"##\s+{field}:\s+(.+)", line.strip())
+            if m:
+                return m.group(1).strip()
+    raise RuntimeError(f"Field '{field}' not found in {toc_path}")
+
+def _interface_to_semver(interface: int) -> str:
+    major = interface // 10000
+    minor = (interface % 10000) // 100
+    patch = interface % 100
+    return f"{major}.{minor}.{patch}"
+
+# ── Game version lookup ────────────────────────────────────────────────────────
+
+def _fetch_game_version_ids(token: str, interface: int) -> list:
+    import urllib.request
+    url = f"{CF_BASE_URL}/api/game/versions"
+    req = urllib.request.Request(
+        url, headers={"X-Api-Token": token, "Accept": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=10, context=_SSL_CTX) as resp:
+        versions = json.loads(resp.read())
+
+    target = _interface_to_semver(interface)
+    retail = [v for v in versions if v.get("gameVersionTypeID") == CF_GAME_VERSION_TYPE_RETAIL]
+    exact  = [v for v in retail if v.get("name") == target]
+    if exact:
+        return [exact[0]["id"]]
+    if retail:
+        latest = retail[-1]
+        print(f"  ⚠️  No exact match for {target}, using latest: {latest['name']}")
+        return [latest["id"]]
+    raise RuntimeError(f"No CurseForge game version found for interface {interface} ({target})")
+
+# ── Zip builder ───────────────────────────────────────────────────────────────
+
+_IGNORED = {".git", ".github", ".vscode", ".gitattributes", ".gitignore",
+            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh",
+            "__pycache__"}
+
+def _should_ignore(name: str) -> bool:
+    return name in _IGNORED or name.endswith((".orig", ".zip", ".tar.gz"))
+
+def _add_dir_to_zip(zf: zipfile.ZipFile, src_dir: str, zip_prefix: str) -> None:
+    for entry in sorted(os.listdir(src_dir)):
+        if _should_ignore(entry):
+            continue
+        src_path  = os.path.join(src_dir, entry)
+        zip_path  = f"{zip_prefix}/{entry}"
+        if os.path.isdir(src_path):
+            _add_dir_to_zip(zf, src_path, zip_path)
+        else:
+            zf.write(src_path, zip_path)
+
+def _build_zip(addon_name: str, addon_root: str) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        _add_dir_to_zip(zf, addon_root, addon_name)
+        # Include local Libs/ if present (fetched externals for dev environments)
+        libs_dir = os.path.join(addon_root, "Libs")
+        if os.path.isdir(libs_dir):
+            print(f"  📚 Including local Libs/ from {libs_dir}")
+        else:
+            print(f"  ℹ️  No local Libs/ found — upload will rely on CurseForge dependency resolution")
+    return buf.getvalue()
+
+# ── Upload ────────────────────────────────────────────────────────────────────
+
+def upload_addon(addon_name: str, dry_run: bool = False) -> str:
+    import urllib.request
+
+    cfg        = ADDONS[addon_name]
+    toc_path   = os.path.join(REPO_ROOT, cfg["toc"])
+    addon_root = os.path.join(REPO_ROOT, cfg["root"])
+    project_id = cfg["cf_project"]
+
+    if project_id == 0:
+        env_var = f"CF_PROJECT_ID_{addon_name.upper().replace('-', '_')}"
+        print(f"\n⏭️  [{addon_name}] Skipped — no CurseForge project ID set (export {env_var}=your_project_id)")
+        return "skipped"
+
+    token     = _cf_token()
+    interface = int(_read_toc_field(toc_path, "Interface"))
+    version   = _read_toc_field(toc_path, "Version")
+
+    print(f"\n📦 [{addon_name}] v{version} — interface {interface}")
+    if dry_run:
+        game_version_ids = ["(skipped in dry-run)"]
+    else:
+        print(f"  Fetching CurseForge game version IDs...")
+        game_version_ids = _fetch_game_version_ids(token, interface)
+
+    print(f"  Building zip...")
+    zip_bytes = _build_zip(addon_name, addon_root)
+    print(f"  Zip size: {len(zip_bytes) / 1024:.1f} KB")
+
+    metadata = {
+        "changelog":     f"Version {version}",
+        "changelogType": "text",
+        "displayName":   f"{addon_name} {version}",
+        "gameVersions":  game_version_ids,
+        "releaseType":   "release",
+    }
+
+    if dry_run:
+        print(f"  [dry-run] Would POST to project {project_id} with: {metadata}")
+        return "dry-run"
+
+    boundary = "----GearHelperBoundary9z2m"
+    body = (
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="metadata"\r\n'
+        f"Content-Type: application/json\r\n\r\n"
+        f"{json.dumps(metadata)}\r\n"
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="file"; filename="{addon_name}-{version}.zip"\r\n'
+        f"Content-Type: application/zip\r\n\r\n"
+    ).encode() + zip_bytes + f"\r\n--{boundary}--\r\n".encode()
+
+    url = f"{CF_BASE_URL}/api/projects/{project_id}/upload-file"
+    req = urllib.request.Request(
+        url, data=body,
+        headers={
+            "X-Api-Token":  token,
+            "Content-Type": f"multipart/form-data; boundary={boundary}",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30, context=_SSL_CTX) as resp:
+        result = json.loads(resp.read())
+
+    file_id = str(result.get("id", "?"))
+    print(f"  ✅ Uploaded — CurseForge file ID: {file_id}")
+    return file_id
+
+# ── CLI ───────────────────────────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Upload GearHelper addons to CurseForge")
+    parser.add_argument("--addon",   default=None, choices=list(ADDONS.keys()),
+                        help="Addon to upload (default: all)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Build zips and print metadata without uploading")
+    args = parser.parse_args()
+
+    targets = [args.addon] if args.addon else list(ADDONS.keys())
+    errors  = []
+
+    for name in targets:
+        try:
+            result = upload_addon(name, dry_run=args.dry_run)
+            if result == "skipped":
+                continue
+        except Exception as e:
+            print(f"\n❌ [{name}] {e}")
+            errors.append(name)
+
+    if errors:
+        print(f"\n❌ Failed: {', '.join(errors)}")
+        raise SystemExit(1)
+    else:
+        print("\n✅ All done.")
