@@ -12,7 +12,7 @@ Version actuelle : **3.3.17**
 - Commandes de base : `/gh config`, `/gh debug`, `/gh reset`
 - À programmer pour le 18 juillet 2026
 
-### 3.3.19 — Auto-équipement
+### 3.3.19 — Auto-équipement ✅
 
 - Réactivation de `GH_AutoEquip` : équipement automatique d'un item si le score est supérieur à l'item actuellement porté
 - Option pour activer/désactiver la fonctionnalité dans les options

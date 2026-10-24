@@ -15,6 +15,7 @@ function GHEvents:BAG_UPDATE_DELAYED()
     end
 
     GearHelper:ScanCharacter()
+    GearHelper:TriggerAutoEquip()
 
     C_Timer.After(0.3, function()
         for _, frame in ContainerFrameUtil_EnumerateContainerFrames() do

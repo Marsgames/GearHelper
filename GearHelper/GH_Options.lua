@@ -78,38 +78,35 @@ local ghOptionsTable = {
             type = "group",
             inline = true,
             args = {
-                -- TODO: Fix autoEquip
-                -- autoEquipLootedStuff = {
-                --     order = 4,
-                --     name = GearHelper.locals["autoEquipLootedStuff"],
-                --     desc = GearHelper.locals["UIGHCheckBoxAutoEquipLootedStuff"],
-                --     type = "toggle",
-                --     width = "double",
-                --     set = function(_, val)
-                --         GearHelper.db.profile.autoEquipLooted.actual = val
-                --         GearHelper.db.profile.autoEquipLooted.previous = val
-                --     end,
-                --     get = function()
-                --         return GearHelper.db.profile.autoEquipLooted.actual
-                --     end
-                -- },
-                -- printWhenEquip = {
-                --     order = 5,
-                --     name = GearHelper.locals["UIprintWhenEquip"],
-                --     disabled = function()
-                --         if GearHelper.db.profile.autoEquipWhenSwitchSpe == false and GearHelper.db.profile.autoEquipLooted.actual == false then
-                --             return true
-                --         end
-                --     end,
-                --     desc = "Enables / disables print when equip",
-                --     type = "toggle",
-                --     set = function(_, val)
-                --         GearHelper.db.profile.printWhenEquip = val
-                --     end,
-                --     get = function()
-                --         return GearHelper.db.profile.printWhenEquip
-                --     end
-                -- },
+                autoEquipLootedStuff = {
+                    order = 4,
+                    name = GearHelper.locals["autoEquipLootedStuff"],
+                    desc = GearHelper.locals["UIGHCheckBoxAutoEquipLootedStuff"],
+                    type = "toggle",
+                    width = "double",
+                    set = function(_, val)
+                        GearHelper.db.profile.autoEquipLooted.actual = val
+                        GearHelper.db.profile.autoEquipLooted.previous = val
+                    end,
+                    get = function()
+                        return GearHelper.db.profile.autoEquipLooted.actual
+                    end
+                },
+                printWhenEquip = {
+                    order = 5,
+                    name = GearHelper.locals["UIprintWhenEquip"],
+                    disabled = function()
+                        return not GearHelper.db.profile.autoEquipLooted.actual
+                    end,
+                    desc = "Enables / disables print when equip",
+                    type = "toggle",
+                    set = function(_, val)
+                        GearHelper.db.profile.printWhenEquip = val
+                    end,
+                    get = function()
+                        return GearHelper.db.profile.printWhenEquip
+                    end
+                },
                 askLootRaid = {
                     order = 6,
                     name = GearHelper.locals["lootInRaidAlert"],
