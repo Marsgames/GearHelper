@@ -66,7 +66,7 @@ Commands\GH_Slash.lua
 GH_Options.lua
 Options\GH_Messages.lua
 # Options\GH_Thanks.lua
-# GH_CharacterFrame.lua
+GH_CharacterFrame.lua
 Gear\GH_PlayerGear.lua
 Events\GH_Bag.lua
 Events\GH_Chat.lua

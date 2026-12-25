@@ -16,6 +16,7 @@ GearHelper.defaultSettings = {
         addonEnabled = true,
         sellGreyItems = true,
         autoAcceptQuestReward = false,
+        showCharacterScore = true,
         autoEquipLooted = {
             actual = false,
             previous = false
