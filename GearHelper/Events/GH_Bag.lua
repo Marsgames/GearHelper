@@ -1,5 +1,5 @@
 function GHEvents:BAG_UPDATE(bagId)
-    if time() - (GearHelperVars.lastBagUpdateEvent[bagId] or 0) < 1 or AUTO_EQUIP_ONGOING then
+    if time() - (GearHelperVars.lastBagUpdateEvent[bagId] or 0) < 1 then
         do
             return
         end

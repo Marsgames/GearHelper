@@ -42,6 +42,10 @@ end
 --     GearHelper:ShowUpgradeOnItemsIcons()
 -- end
 
+function GHEvents:PLAYER_REGEN_ENABLED()
+    GearHelper:TriggerAutoEquip()
+end
+
 function GHEvents:UNIT_INVENTORY_CHANGED(target)
     if target ~= "player" then
         do
