@@ -5,7 +5,7 @@
 ### Notes-deDE: Manage your gear during your level up and after
 ## Notes-ruRU: Управляет вашими вещами во время прокачки и на максимальном уровне персонажа
 ## Author:  Marsgames & Tempaxe
-## Version: 3.3.19
+## Version: 3.3.20
 ## DefaultState: enabled
 ## IconTexture: Interface\ICONS\INV_Misc_Bag_08
 
@@ -59,7 +59,7 @@ Gear\GH_AutoEquip.lua
 DropRates\GH_DropRates.lua
 DropRates\items.lua
 GH_ItemAsk.lua
-# GH_QuestReward.lua
+GH_QuestReward.lua
 # GH_UpdateAddon.lua
 Commands\GH_SlashMethods.lua
 Commands\GH_Slash.lua
@@ -72,4 +72,4 @@ Events\GH_Bag.lua
 Events\GH_Chat.lua
 Events\GH_Player.lua
 Events\GH_Merchant.lua
-# Events\GH_Quest.lua
+Events\GH_Quest.lua
