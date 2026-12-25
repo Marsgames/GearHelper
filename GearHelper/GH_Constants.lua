@@ -209,7 +209,6 @@ GearHelper.slotToNameMapping = {
 --     ["INVTYPE_BAG"] = { [1] = 20, [2] = 21, [3] = 22, [4] = 23 }
 -- }
 
-AUTO_EQUIP_ONGOING = false --Used to prevent BAG_UPDATE events fired during auto equip to be processed
 
 -- WEAPON both hand for Dual Wield class / spe
 -- Dual Wield = Rogue / DH / Frost DK / Fury War / Enhancement Shaman / Brewmaster and Windwalker Monk = IsPlayerSpell(674)
