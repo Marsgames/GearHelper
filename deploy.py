@@ -17,7 +17,13 @@ Upload a specific addon:
 Dry-run (builds zips, prints what would be uploaded, no HTTP call):
     python deploy.py --dry-run
 
-CF_PUBLIC_API_TOKEN must be set as an environment variable.
+Skip addons unchanged since a tag or commit:
+    python deploy.py --since 3.3.18
+
+Check the token and game versions only (uploads nothing):
+    python deploy.py --check
+
+CF_API_KEY (or CF_PUBLIC_API_TOKEN) must be set as an environment variable.
 Project IDs (hardcodés dans ADDONS, overridables via env vars) :
   GearHelper  : 101055   (CF_PROJECT_ID_GEARHELPER)
   GH_Utils    : 948634   (CF_PROJECT_ID_GH_UTILS)
@@ -30,6 +36,9 @@ import json
 import os
 import re
 import ssl
+import subprocess
+import urllib.error
+import urllib.request
 import zipfile
 
 # ── SSL ───────────────────────────────────────────────────────────────────────
@@ -75,12 +84,11 @@ REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 # ── Token ─────────────────────────────────────────────────────────────────────
 
 def _cf_token() -> str:
-    import urllib.request
-    token = os.environ.get("CF_PUBLIC_API_TOKEN")
+    token = os.environ.get("CF_API_KEY") or os.environ.get("CF_PUBLIC_API_TOKEN")
     if not token:
         raise RuntimeError(
-            "CF_PUBLIC_API_TOKEN not set.\n"
-            "  export CF_PUBLIC_API_TOKEN=your_token_here"
+            "CF_API_KEY not set.\n"
+            "  export CF_API_KEY=your_token_here"
         )
     return token
 
@@ -103,13 +111,16 @@ def _interface_to_semver(interface: int) -> str:
 # ── Game version lookup ────────────────────────────────────────────────────────
 
 def _fetch_game_version_ids(token: str, interface: int) -> list:
-    import urllib.request
     url = f"{CF_BASE_URL}/api/game/versions"
     req = urllib.request.Request(
         url, headers={"X-Api-Token": token, "Accept": "application/json"}
     )
-    with urllib.request.urlopen(req, timeout=10, context=_SSL_CTX) as resp:
-        versions = json.loads(resp.read())
+    try:
+        with urllib.request.urlopen(req, timeout=10, context=_SSL_CTX) as resp:
+            versions = json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"CurseForge game/versions API — HTTP {e.code}: {body}")
 
     target = _interface_to_semver(interface)
     retail = [v for v in versions if v.get("gameVersionTypeID") == CF_GAME_VERSION_TYPE_RETAIL]
@@ -126,7 +137,7 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
 
 _IGNORED = {".git", ".github", ".vscode", ".gitattributes", ".gitignore",
             ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh",
-            "__pycache__"}
+            "__pycache__", ".pkgmeta", ".DS_Store", "Scraper"}
 
 def _should_ignore(name: str) -> bool:
     return name in _IGNORED or name.endswith((".orig", ".zip", ".tar.gz"))
@@ -157,8 +168,6 @@ def _build_zip(addon_name: str, addon_root: str) -> bytes:
 # ── Upload ────────────────────────────────────────────────────────────────────
 
 def upload_addon(addon_name: str, dry_run: bool = False) -> str:
-    import urllib.request
-
     cfg        = ADDONS[addon_name]
     toc_path   = os.path.join(REPO_ROOT, cfg["toc"])
     addon_root = os.path.join(REPO_ROOT, cfg["root"])
@@ -223,6 +232,22 @@ def upload_addon(addon_name: str, dry_run: bool = False) -> str:
     print(f"  ✅ Uploaded — CurseForge file ID: {file_id}")
     return file_id
 
+# ── Checks ────────────────────────────────────────────────────────────────────
+
+def changed_since(addon_name: str, ref: str) -> bool:
+    result = subprocess.run(
+        ["git", "-C", REPO_ROOT, "diff", "--quiet", ref, "--", ADDONS[addon_name]["root"]]
+    )
+    if result.returncode not in (0, 1):
+        raise SystemExit(f"❌ git diff against '{ref}' failed")
+    return result.returncode == 1
+
+def check(addon_name: str) -> None:
+    toc_path  = os.path.join(REPO_ROOT, ADDONS[addon_name]["toc"])
+    interface = int(_read_toc_field(toc_path, "Interface"))
+    ids = _fetch_game_version_ids(_cf_token(), interface)
+    print(f"✅ [{addon_name}] token accepted — interface {interface}, game versions: {ids}")
+
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -231,13 +256,30 @@ if __name__ == "__main__":
                         help="Addon to upload (default: all)")
     parser.add_argument("--dry-run", action="store_true",
                         help="Build zips and print metadata without uploading")
+    parser.add_argument("--check",   action="store_true",
+                        help="Test the token and game versions without uploading")
+    parser.add_argument("--since",   default=None, metavar="REF",
+                        help="Skip addons unchanged since this tag or commit")
+    parser.add_argument("--tag",     default=None,
+                        help="Release tag: must match the GearHelper .toc version")
     args = parser.parse_args()
 
+    if args.tag:
+        version = _read_toc_field(os.path.join(REPO_ROOT, ADDONS["GearHelper"]["toc"]), "Version")
+        if args.tag != version:
+            raise SystemExit(f"❌ Tag {args.tag} does not match GearHelper version {version}")
+
     targets = [args.addon] if args.addon else list(ADDONS.keys())
+    if args.since:
+        targets = [name for name in targets if changed_since(name, args.since)]
+        print(f"Changed since {args.since}: {', '.join(targets) or 'nothing'}")
     errors  = []
 
     for name in targets:
         try:
+            if args.check:
+                check(name)
+                continue
             result = upload_addon(name, dry_run=args.dry_run)
             if result == "skipped":
                 continue
