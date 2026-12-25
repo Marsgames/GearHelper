@@ -1,6 +1,6 @@
 # GearHelper — Roadmap
 
-Version actuelle : **3.3.17**
+Version actuelle : **3.3.19**
 
 ---
 
@@ -10,43 +10,36 @@ Version actuelle : **3.3.17**
 
 - Réintroduction des commandes `/gh` pour accéder aux options sans ouvrir l'interface
 - Commandes de base : `/gh config`, `/gh debug`, `/gh reset`
-- À programmer pour le 18 juillet 2026
 
 ### 3.3.19 — Auto-équipement ✅
 
 - Réactivation de `GH_AutoEquip` : équipement automatique d'un item si le score est supérieur à l'item actuellement porté
 - Option pour activer/désactiver la fonctionnalité dans les options
-- À programmer pour le 25 juillet 2026
 
-### 3.3.20 — Récompenses de quête
+### 3.3.20 — Récompenses de quête ✅
 
 - Réactivation de `GH_QuestReward` : affichage du score GearHelper directement sur les choix de récompense de quête
 - Mise en évidence de la meilleure récompense pour la spé active
-- À programmer pour le 1er août 2026
 
 ### 3.3.21 — Character Frame
 
 - Réactivation de `GH_CharacterFrame` : affichage du score global de l'équipement sur la fiche personnage
 - Score par slot et score total de l'équipement équipé
-- À programmer pour le 8 août 2026
 
 ### 3.3.22 — Événements de quête
 
 - Réactivation de `GH_Quest` dans les events : détection automatique lors de la remise de quête
 - Suggestion de la meilleure récompense sans action supplémentaire du joueur
-- À programmer pour le 15 août 2026
 
 ### 3.3.23 — Polish options
 
 - Ajout de la page de remerciements (`GH_Thanks`) dans les options
 - Nettoyage et réorganisation de l'interface des options
-- À programmer pour le 22 août 2026
 
 ### 3.4.0 — Mise à jour automatique
 
 - Réactivation de `GH_UpdateAddon` : notification en jeu quand une mise à jour est disponible
 - Lien direct vers la page CurseForge / Wago
-- À programmer pour le 29 août 2026
 
 ---
 
