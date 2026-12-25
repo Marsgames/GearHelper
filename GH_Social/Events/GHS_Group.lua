@@ -1,7 +1,7 @@
 local lfrCheckIsChecked = false
 
 function GHSocialEvents:LFG_UPDATE()
-    GH_Social:UpdateGHLfrButton()
+    GH_Social:RefreshBossTracking()
 end
 
 function GHSocialEvents:READY_CHECK()

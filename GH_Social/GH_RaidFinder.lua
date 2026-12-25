@@ -99,10 +99,7 @@ function GH_Social:UpdateButtonsAndTooltips(frameParent)
             result = GHToolbox:ColorizeString(result, "Yellow")
         end
 
-        if button.number.SetFormattedText then
-            button.number:SetFormattedText(result)
-        end
-        button.number = result
+        button.number:SetText(result)
     end
 end
 
@@ -153,9 +150,7 @@ function GH_Social:HideLfrButtons(frameParent)
         end
     end
 
-    if frameParent and frameParent.GHLfrButtons then
-        for id in pairs(frameParent.GHLfrButtons) do
-            frameParent.GHLfrButtons[id] = nil
-        end
+    if GH_Social.cursor then
+        GH_Social.cursor:Hide()
     end
 end
