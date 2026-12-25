@@ -136,7 +136,7 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
         latest = retail[-1]
         print(f"  ⚠️  No exact match for {target}, using latest: {latest['name']}")
         return [latest["id"]]
-    raise RuntimeError(f"No CurseForge game version found for interface {interface} ({target})")
+    raise RuntimeError(f"No CurseForge game version found for interface {interfaces} ({target})")
 
 def _fetch_all_game_version_ids(token: str, interfaces: list) -> list:
     ids = [i for interface in interfaces for i in _fetch_game_version_ids(token, interface)]
@@ -181,7 +181,7 @@ def _check_loaded_files(zf: zipfile.ZipFile, addon_name: str) -> None:
 # ── Zip builder ───────────────────────────────────────────────────────────────
 
 _IGNORED = {".git", ".github", ".vscode", ".gitattributes", ".gitignore",
-            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh",
+            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh", "release.py", "tests",
             "__pycache__", ".pkgmeta", ".DS_Store", "Scraper"}
 
 def _should_ignore(name: str) -> bool:
@@ -283,12 +283,25 @@ def upload_addon(addon_name: str, dry_run: bool = False) -> str:
 
 # ── Checks ────────────────────────────────────────────────────────────────────
 
-def changed_since(addon_name: str, ref: str) -> bool:
+def resolve_commit(ref: str) -> str:
+    """Validate a tag or commit name and return its SHA, so user input never reaches git diff."""
+    # A leading "-" would be read by git as an option
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./~^-]*", ref):
+        raise SystemExit(f"❌ Invalid git reference: {ref!r}")
     result = subprocess.run(
-        ["git", "-C", REPO_ROOT, "diff", "--quiet", ref, "--", ADDONS[addon_name]["root"]]
+        ["git", "-C", REPO_ROOT, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}"],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"❌ Unknown git reference: {ref!r}")
+    return result.stdout.strip()
+
+def changed_since(addon_name: str, commit: str) -> bool:
+    result = subprocess.run(
+        ["git", "-C", REPO_ROOT, "diff", "--quiet", commit, "--", ADDONS[addon_name]["root"]]
     )
     if result.returncode not in (0, 1):
-        raise SystemExit(f"❌ git diff against '{ref}' failed")
+        raise SystemExit(f"❌ git diff against {commit} failed")
     return result.returncode == 1
 
 def check(addon_name: str) -> None:
@@ -320,7 +333,8 @@ if __name__ == "__main__":
 
     targets = [args.addon] if args.addon else list(ADDONS.keys())
     if args.since:
-        targets = [name for name in targets if changed_since(name, args.since)]
+        commit = resolve_commit(args.since)
+        targets = [name for name in targets if changed_since(name, commit)]
         print(f"Changed since {args.since}: {', '.join(targets) or 'nothing'}")
     errors  = []
 
