@@ -1232,6 +1232,9 @@ function GHOptions:GenerateOptions()
     LibStub("AceConfig-3.0"):RegisterOptionsTable(GearHelper.locals["messages"], GHOptions:GenerateMessagesTable())
     LibStub("AceConfigDialog-3.0"):AddToBlizOptions(GearHelper.locals["messages"], GearHelper.locals["messages"], "GearHelper")
 
+    LibStub("AceConfig-3.0"):RegisterOptionsTable(GearHelper.locals["thanksPanel"], GHOptions:GenerateThanksTable())
+    LibStub("AceConfigDialog-3.0"):AddToBlizOptions(GearHelper.locals["thanksPanel"], GearHelper.locals["thanksPanel"], "GearHelper")
+
     if GearHelper:IsAdmin() then
         LibStub("AceConfig-3.0"):RegisterOptionsTable("Debug Options", debugOptionTable)
         LibStub("AceConfigDialog-3.0"):AddToBlizOptions("Debug Options", "Debug Options", "GearHelper")
