@@ -16,6 +16,9 @@ Upload a specific git tag (checks it out first):
 Dry-run (builds the zip, prints what would be uploaded, no HTTP request):
     python curseforge_uploader.py --tag 3.3.19 --dry-run
 
+Check the token and game version only (uploads nothing):
+    python curseforge_uploader.py --check
+
 CF_API_KEY is read from the CF_API_KEY environment variable.
 """
 
@@ -24,6 +27,7 @@ import io
 import json
 import os
 import re
+import ssl
 import subprocess
 import urllib.request
 import zipfile
@@ -48,6 +52,16 @@ IGNORED = {
     # LibBabble-Inventory-3.0 et LibRealmInfo sont des RequiredDeps (addons séparés),
     # pas bundlées dans le zip.
 }
+
+
+# ── SSL ───────────────────────────────────────────────────────────────────────
+
+def _ssl_ctx() -> ssl.SSLContext:
+    """Sur macOS, le Python de python.org n'a pas de certificats par défaut."""
+    ctx = ssl.create_default_context()
+    if not ctx.get_ca_certs() and os.path.exists("/etc/ssl/cert.pem"):
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    return ctx
 
 
 # ── Token ─────────────────────────────────────────────────────────────────────
@@ -92,7 +106,7 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
         url, headers={"X-Api-Token": token, "Accept": "application/json"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=10, context=None) as resp:
+        with urllib.request.urlopen(req, timeout=10, context=_ssl_ctx()) as resp:
             versions = json.loads(resp.read())
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", errors="replace")
@@ -212,12 +226,21 @@ def upload(tag: str = None, version_override: str = None, dry_run: bool = False)
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=30, context=None) as resp:
+    with urllib.request.urlopen(req, timeout=30, context=_ssl_ctx()) as resp:
         result = json.loads(resp.read())
 
     file_id = str(result.get("id", "?"))
     print(f"  ✅ Uploadé sur CurseForge — file ID : {file_id}")
     return file_id
+
+
+# ── Check ─────────────────────────────────────────────────────────────────────
+
+def check() -> None:
+    """Vérifie le token et la version de jeu, sans rien uploader."""
+    interface = int(_read_toc_field("Interface"))
+    ids = _fetch_game_version_ids(_cf_token(), interface)
+    print(f"  ✅ Token accepté — interface {interface}, game versions : {ids}")
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
@@ -230,7 +253,13 @@ if __name__ == "__main__":
                         help="Override de la version affichée sur CurseForge (défaut : lu depuis le .toc ou --tag)")
     parser.add_argument("--dry-run",  action="store_true",
                         help="Construit le zip et affiche ce qui serait uploadé, sans faire de requête HTTP")
+    parser.add_argument("--check",    action="store_true",
+                        help="Teste le token CurseForge et la version de jeu, sans rien uploader")
     args = parser.parse_args()
+
+    if args.check:
+        check()
+        raise SystemExit(0)
 
     file_id = upload(args.tag, args.version, args.dry_run)
     print(f"Terminé — CurseForge file ID : {file_id}")

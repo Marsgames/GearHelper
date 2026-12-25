@@ -1,4 +1,4 @@
-## Interface: 120100
+## Interface: 120200
 ## Title: GearHelper Utils
 ## Notes: Lib for GearHelper addons
 ## Author: Marsgames

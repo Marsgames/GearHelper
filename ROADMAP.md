@@ -83,4 +83,4 @@ Intégration avec les sets d'équipement natifs du jeu — détecter automatique
 | QuestReward                  | À réactiver, lié aux events de quête                              |
 | Mise à jour automatique      | Oui, via `GH_UpdateAddon`, notification non intrusive             |
 | Monétisation                 | Non — addon gratuit, donations bienvenues                         |
-| Support Retail uniquement    | Oui — Interface 120100, pas de fork Classic prévu                 |
+| Support Retail uniquement    | Oui — Interface 120200, pas de fork Classic prévu                 |
