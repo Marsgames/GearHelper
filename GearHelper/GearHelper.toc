@@ -64,6 +64,7 @@ GH_QuestReward.lua
 Commands\GH_SlashMethods.lua
 Commands\GH_Slash.lua
 GH_Options.lua
+Options\GH_Thanks.lua
 Options\GH_Messages.lua
 # Options\GH_Thanks.lua
 # GH_CharacterFrame.lua
