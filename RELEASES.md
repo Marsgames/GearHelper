@@ -17,7 +17,7 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 | `3.3.20` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1 (#155) | Le commit de merge de la dernière des PR #154 et #155 | #152 fusionnée, #154 et #155 ouvertes, à tester en jeu |
 | `3.3.21` | Scores sur la fiche personnage (#156) | Le commit de merge de #156 | PR ouverte, à tester en jeu |
 | `3.3.22` | Événements de quête | — | À préciser : la détection et la suggestion de récompense sont déjà dans la 3.3.20 |
-| `3.3.23` | Page de remerciements, polish des options | — | À faire |
+| `3.3.23` | Page de remerciements (#158) ; réorganisation des options à faire | Le merge de #158 et du passage du `.toc` en 3.3.23 | PR ouverte, à tester en jeu |
 | `3.4.0` | Notification de mise à jour (`GH_UpdateAddon`) | — | À faire |
 
 ## Taguer une version
