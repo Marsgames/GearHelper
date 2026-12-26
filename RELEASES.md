@@ -15,11 +15,14 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 
 | Tag     | Contenu                                                                         | Commit à taguer                                       | État                                                                             |
 | ------- | ------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `3.3.21` | Hotfix : Interface `120107, 120200`, appel à `RegisterSlashCommands` retiré — GearHelper 3.3.21, GH_Utils 1.2.2, GH_Social 1.0.1 | `7b2fcd4` (`hotfix/3.3.21`) | Taguée en local, à pousser |
 | `3.4.0` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1.0 (#155) | `841ab5e` | Fusionnées (#152, #154, #155), à tester en jeu |
 | `3.5.0` | Scores sur la fiche personnage (#156)                                           | `c3369db` | Fusionnée, à tester en jeu |
 | `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `7cd2698` | Fusionnées (#158, #159), à tester en jeu |
-| `3.7.0` | Notification de mise à jour, versions des addons en majeur.mineur.fix | `09d354c` | Avec le hotfix, GH_Utils 1.2.2 — à tester en jeu |
-| `3.7.1` | Templates personnalisés (#146), moins d'actions bloquées (#144) — GH_Utils 1.2.3 | `954e39f` | Avec le hotfix — à tester en jeu |
+| `3.7.0` | Notification de mise à jour, versions des addons en majeur.mineur.fix | `09d354c` | Avec le hotfix 3.3.20, GH_Utils à passer en 1.2.3 — à tester en jeu |
+| `3.7.1` | Templates personnalisés (#146), moins d'actions bloquées (#144) — GH_Utils à passer en 1.2.4 | `954e39f` | Avec le hotfix 3.3.20 — à tester en jeu |
+
+**À faire avant de taguer `3.4.0` et les suivantes** : les commits ci-dessus n'ont pas le hotfix `3.3.21`. Tels quels, ils repasseraient en Interface `120200` seule (addons incompatibles en 12.1.7) et ramèneraient l'appel à `RegisterSlashCommands`. Reporter le hotfix (`.toc`, `deploy.py`, `GH_Core.lua`), revoir les numéros de version des `.toc`, puis mettre à jour les commits de la table.
 
 ## Taguer une version
 
