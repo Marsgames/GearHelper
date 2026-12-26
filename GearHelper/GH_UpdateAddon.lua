@@ -20,6 +20,11 @@ end
 ---Send our version on a channel, at most once per SEND_INTERVAL
 ---@param channel string GUILD, PARTY, RAID or INSTANCE_CHAT
 local function SendVersion(channel)
+    -- Developer characters run unreleased versions: never advertise them
+    if GearHelper:IsAdmin() then
+        return
+    end
+
     if lastSent[channel] and GetTime() - lastSent[channel] < SEND_INTERVAL then
         return
     end
