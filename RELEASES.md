@@ -21,6 +21,18 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 
 ## Taguer une version
 
+Le script fait tout : il vérifie le commit, ouvre la PR vers `master`, puis pousse le tag.
+
+```bash
+python3 release.py 3.4.0 94d4d66 --dry-run
+```
+
+Sans `--dry-run`, il demande de retaper le tag avant de publier. Ensuite, fusionner la PR vers `master` et reporter le commit dans la table « Publiées ».
+
+Les tests se lancent avec `lua tests/run.lua`.
+
+À la main, si besoin :
+
 1. Vérifier que `## Version` dans `GearHelper/GearHelper.toc` **à ce commit** est égal au tag, sinon la CI refuse de publier.
 2. Taguer le commit de la table, même si `develop` a avancé depuis :
 
