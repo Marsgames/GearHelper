@@ -14,7 +14,7 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 
 | Tag     | Contenu                                                                         | Commit à taguer                                       | État                                                                             |
 | ------- | ------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `3.3.20` | Hotfix : librairies Ace3 absentes de GH_Utils — GH_Utils 1.2.1 | `f5bc790` | À taguer en premier |
+| `3.3.20` | Hotfix : librairies Ace3 absentes de GH_Utils — GH_Utils 1.2.1 | `320f297` | À taguer en premier |
 | `3.4.0` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1.0 (#155) | `841ab5e` | Fusionnées (#152, #154, #155), à tester en jeu |
 | `3.5.0` | Scores sur la fiche personnage (#156)                                           | `c3369db` | Fusionnée, à tester en jeu |
 | `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `7cd2698` | Fusionnées (#158, #159), à tester en jeu |
