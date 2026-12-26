@@ -46,6 +46,18 @@ local function AskIfHeNeed(link, sendTo)
     StaticPopup_Show("AskIfHeNeed")
 end
 
+-- Blizzard ignores "addon:" links, so we only have to listen for ours
+hooksecurefunc("SetItemRef", function(link)
+    if strmatch(link, "^addon:GearHelper:askIfHeNeed_") then
+        local _, nomPerso, itID = strsplit("_", link)
+        local _, theItemLink = C_Item.GetItemInfo(itID)
+        -- Fallback sur le link brut si l'item n'est pas en cache
+        local itemTable = GHItem:Create(theItemLink)
+
+        AskIfHeNeed(itemTable.itemLink ~= "" and itemTable.itemLink or theItemLink or link, nomPerso)
+    end
+end)
+
 function GearHelper:CreateLinkAskIfHeNeeds(debug, message, sender, language, channelString, target, flags, unknown1, channelNumber, channelName, unknown2, counter)
     -- local message = message or "|cffff8000|Hitem:13262::::::::100:105::::::|h[Porte-cendres ma Gueule]|h|r"
     local message = message or "|cffff8000|Hitem:19019::::::::120:::::::|h[Thunderfury ma Gueule]|h|r"
@@ -63,22 +75,6 @@ function GearHelper:CreateLinkAskIfHeNeeds(debug, message, sender, language, cha
 
     if classFile ~= nil then
         tar = GHToolbox:GetClassColor(classFile) .. tostring(target) .. "|r"
-    end
-
-    local OldSetItemRef = SetItemRef
-    function SetItemRef(link, text, button, chatFrame)
-        local func = strmatch(link, "^GHWhispWhenClick:(%a+)")
-        if func == "askIfHeNeed" then
-            local _, nomPerso, itID, persoLink = strsplit("_", link)
-            local _, theItemLink = C_Item.GetItemInfo(itID)
-            -- Fallback sur le link brut si l'item n'est pas en cache
-            local itemTable = GHItem:Create(theItemLink)
-            local itLink1 = itemTable.itemLink ~= "" and itemTable.itemLink or theItemLink or link
-
-            AskIfHeNeed(itLink1, nomPerso)
-        else
-            OldSetItemRef(link, text, button, chatFrame)
-        end
     end
 
     for itemLink in message:gmatch("|%x+|Hitem:.-|h.-|h|r") do
