@@ -1,6 +1,6 @@
 # GearHelper — Roadmap
 
-Version actuelle : **3.3.19**
+Version publiée : **3.3.19** — commits et tags dans [RELEASES.md](RELEASES.md)
 
 ---
 
@@ -20,6 +20,8 @@ Version actuelle : **3.3.19**
 
 - Réactivation de `GH_QuestReward` : affichage du score GearHelper directement sur les choix de récompense de quête
 - Mise en évidence de la meilleure récompense pour la spé active
+- Poids de stats Noxxic (patch 12.1.7)
+- GH_Social 1.1 : correctifs raid finder, alerte de mention et auto-invite
 
 ### 3.3.21 — Character Frame
 
@@ -44,6 +46,14 @@ Version actuelle : **3.3.19**
 ---
 
 ## Idées à explorer (non planifiées)
+
+### GH_Social — Reste à finir
+
+L'acceptation automatique du ready check est codée mais aucune option ne l'active. Les textes des options ne sont pas traduits.
+
+### Poids de stats 12.2
+
+Relancer `GearHelper/Scraper/NoxxicScraper.py` quand Noxxic aura publié le patch 12.2.
 
 ### GH_Social — Alertes de whisper avancées
 
