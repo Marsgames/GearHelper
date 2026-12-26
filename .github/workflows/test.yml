@@ -1,0 +1,21 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # WoW runs Lua 5.1
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - run: lua5.1 tests/run.lua
