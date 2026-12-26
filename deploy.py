@@ -136,7 +136,7 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
 # ── Zip builder ───────────────────────────────────────────────────────────────
 
 _IGNORED = {".git", ".github", ".vscode", ".gitattributes", ".gitignore",
-            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh",
+            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh", "release.py", "tests",
             "__pycache__", ".pkgmeta", ".DS_Store", "Scraper"}
 
 def _should_ignore(name: str) -> bool:
