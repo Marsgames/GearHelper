@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+  # Lancement manuel : teste le token CurseForge sans rien publier
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # nécessaire pour comparer au tag précédent
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check CurseForge token
+        if: github.event_name == 'workflow_dispatch'
+        run: python deploy.py --check
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+
+      - name: Upload to CurseForge
+        if: github.event_name == 'push'
+        run: python deploy.py --tag ${{ github.ref_name }} --since "$(git describe --tags --abbrev=0 HEAD^)"
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
