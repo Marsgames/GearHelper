@@ -33,7 +33,7 @@ function GearHelper:HookItemTooltip()
             GearHelper:Print("OnToolTipSetItem - Item not equipped, comparing score...", "itemTooltip")
             local result = GearHelper:CompareWithEquipped(ghItem)
             tooltipSettings = GearHelper:GenerateTooltipSettings(result)
-        elseif ShouldDisplayNotEquippable(ghItem) then -- Item not equippable, red overlay on tooltip
+        elseif GearHelper.db.profile.computeNotEquippable and ShouldDisplayNotEquippable(ghItem) then -- Item not equippable, red overlay on tooltip
             GearHelper:Print("OnToolTipSetItem - Item not equippable, applying red overlay", "itemTooltip")
             table.insert(tooltipSettings.lines, GHToolbox:ColorizeString(GearHelper.locals["itemNotEquippable"], "LightRed"))
             tooltipSettings.borderColor = ITEM_DOWNGRADE_TOOLTIP_BORDER
