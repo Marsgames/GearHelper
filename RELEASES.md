@@ -17,7 +17,7 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 | `3.4.0` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1 (#155) | `94d4d66` | Fusionnées (#152, #154, #155), à tester en jeu |
 | `3.5.0` | Scores sur la fiche personnage (#156)                                           | `f4b4e44` | Fusionnée, à tester en jeu |
 | `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `19b200b` | Fusionnées (#158, #159), à tester en jeu |
-| `3.7.0` | Notification de mise à jour (`GH_UpdateAddon`)                                  | —                                                     | À faire                                                                          |
+| `3.7.0` | Notification de mise à jour, versions des addons en majeur.mineur.fix | Le commit de merge de la PR `feature/update-notification` | PR ouverte, à tester en jeu |
 
 ## Taguer une version
 
@@ -37,4 +37,6 @@ Le `.toc` de chaque commit à taguer porte déjà le bon numéro (historique de 
 
 ## Versions des autres addons
 
-`GH_Utils` et `GH_Social` ont leur propre `## Version`. L'augmenter quand l'addon change.
+`GH_Utils` et `GH_Social` ont leur propre `## Version`. L'augmenter quand l'addon change. Toutes les versions suivent le format majeur.mineur.fix.
+
+Un seul tag, au numéro de GearHelper, publie tous les addons dont le dossier a changé depuis le tag précédent. `GH_Utils` et `GH_Social` n'ont pas de tag à eux.
