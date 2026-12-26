@@ -18,6 +18,7 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 | `3.5.0` | Scores sur la fiche personnage (#156)                                           | `c3369db` | Fusionnée, à tester en jeu |
 | `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `7cd2698` | Fusionnées (#158, #159), à tester en jeu |
 | `3.7.0` | Notification de mise à jour, versions des addons en majeur.mineur.fix | `3414ce0` | Fusionnée (#160), à tester en jeu |
+| `3.7.1` | Templates personnalisés (#146), moins d'actions bloquées (#144) — GH_Utils 1.2.1 | Le commit de merge de la PR #163 (à tester : `d38e658`) | PR ouverte, à tester en jeu |
 
 ## Taguer une version
 
