@@ -14,17 +14,17 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 
 | Tag     | Contenu                                                                         | Commit à taguer                                       | État                                                                             |
 | ------- | ------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `3.4.0` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1 (#155) | `94d4d66` | Fusionnées (#152, #154, #155), à tester en jeu |
-| `3.5.0` | Scores sur la fiche personnage (#156)                                           | `f4b4e44` | Fusionnée, à tester en jeu |
-| `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `19b200b` | Fusionnées (#158, #159), à tester en jeu |
-| `3.7.0` | Notification de mise à jour, versions des addons en majeur.mineur.fix | Le commit de merge de la PR `feature/update-notification` | PR ouverte, à tester en jeu |
+| `3.4.0` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1.0 (#155) | `841ab5e` | Fusionnées (#152, #154, #155), à tester en jeu |
+| `3.5.0` | Scores sur la fiche personnage (#156)                                           | `c3369db` | Fusionnée, à tester en jeu |
+| `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `7cd2698` | Fusionnées (#158, #159), à tester en jeu |
+| `3.7.0` | Notification de mise à jour, versions des addons en majeur.mineur.fix | `3414ce0` | Fusionnée (#160), à tester en jeu |
 
 ## Taguer une version
 
 Le script fait tout : il vérifie le commit, ouvre la PR vers `master`, puis pousse le tag.
 
 ```bash
-python3 release.py 3.4.0 94d4d66 --dry-run
+python3 release.py 3.4.0 841ab5e --dry-run
 ```
 
 Sans `--dry-run`, il demande de retaper le tag avant de publier. Ensuite, fusionner la PR vers `master` et reporter le commit dans la table « Publiées ».
