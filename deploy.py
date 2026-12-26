@@ -103,6 +103,10 @@ def _read_toc_field(toc_path: str, field: str) -> str:
                 return m.group(1).strip()
     raise RuntimeError(f"Field '{field}' not found in {toc_path}")
 
+def _read_interfaces(toc_path: str) -> list:
+    """'## Interface: 120107, 120200' -> [120107, 120200]"""
+    return [int(v) for v in _read_toc_field(toc_path, "Interface").split(",")]
+
 def _interface_to_semver(interface: int) -> str:
     major = interface // 10000
     minor = (interface % 10000) // 100
@@ -133,6 +137,10 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
         print(f"  ⚠️  No exact match for {target}, using latest: {latest['name']}")
         return [latest["id"]]
     raise RuntimeError(f"No CurseForge game version found for interface {interface} ({target})")
+
+def _fetch_all_game_version_ids(token: str, interfaces: list) -> list:
+    ids = [i for interface in interfaces for i in _fetch_game_version_ids(token, interface)]
+    return list(dict.fromkeys(ids))
 
 # ── Externals ─────────────────────────────────────────────────────────────────
 # The CurseForge upload API does not run the packager: libraries listed in
@@ -220,15 +228,15 @@ def upload_addon(addon_name: str, dry_run: bool = False) -> str:
         return "skipped"
 
     token     = _cf_token()
-    interface = int(_read_toc_field(toc_path, "Interface"))
+    interfaces = _read_interfaces(toc_path)
     version   = _read_toc_field(toc_path, "Version")
 
-    print(f"\n📦 [{addon_name}] v{version} — interface {interface}")
+    print(f"\n📦 [{addon_name}] v{version} — interface {interfaces}")
     if dry_run:
         game_version_ids = ["(skipped in dry-run)"]
     else:
         print(f"  Fetching CurseForge game version IDs...")
-        game_version_ids = _fetch_game_version_ids(token, interface)
+        game_version_ids = _fetch_all_game_version_ids(token, interfaces)
 
     print(f"  Building zip...")
     zip_bytes = _build_zip(addon_name, addon_root)
@@ -285,9 +293,9 @@ def changed_since(addon_name: str, ref: str) -> bool:
 
 def check(addon_name: str) -> None:
     toc_path  = os.path.join(REPO_ROOT, ADDONS[addon_name]["toc"])
-    interface = int(_read_toc_field(toc_path, "Interface"))
-    ids = _fetch_game_version_ids(_cf_token(), interface)
-    print(f"✅ [{addon_name}] token accepted — interface {interface}, game versions: {ids}")
+    interfaces = _read_interfaces(toc_path)
+    ids = _fetch_all_game_version_ids(_cf_token(), interfaces)
+    print(f"✅ [{addon_name}] token accepted — interface {interfaces}, game versions: {ids}")
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 

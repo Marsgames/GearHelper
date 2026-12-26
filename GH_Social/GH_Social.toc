@@ -1,8 +1,8 @@
-## Interface: 120200
+## Interface: 120107, 120200
 ## Title: GearHelper_Social
 ## Notes: Social features for GearHelper (auto-invite, whisper alert, boss tracking)
 ## Author: Marsgames
-## Version: 1.0
+## Version: 1.0.1
 ## DefaultState: enabled
 
 ## Category: GearHelper
