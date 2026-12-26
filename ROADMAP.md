@@ -16,29 +16,24 @@ Version publiée : **3.3.19** — commits et tags dans [RELEASES.md](RELEASES.md
 - Réactivation de `GH_AutoEquip` : équipement automatique d'un item si le score est supérieur à l'item actuellement porté
 - Option pour activer/désactiver la fonctionnalité dans les options
 
-### 3.3.20 — Récompenses de quête ✅
+### 3.4.0 — Récompenses de quête ✅
 
 - Réactivation de `GH_QuestReward` : affichage du score GearHelper directement sur les choix de récompense de quête
 - Mise en évidence de la meilleure récompense pour la spé active
 - Poids de stats Noxxic (patch 12.1.7)
 - GH_Social 1.1 : correctifs raid finder, alerte de mention et auto-invite
 
-### 3.3.21 — Character Frame
+### 3.5.0 — Character Frame
 
 - Réactivation de `GH_CharacterFrame` : affichage du score global de l'équipement sur la fiche personnage
 - Score par slot et score total de l'équipement équipé
 
-### 3.3.22 — Événements de quête
-
-- Réactivation de `GH_Quest` dans les events : détection automatique lors de la remise de quête
-- Suggestion de la meilleure récompense sans action supplémentaire du joueur
-
-### 3.3.23 — Polish options
+### 3.6.0 — Polish options
 
 - Ajout de la page de remerciements (`GH_Thanks`) dans les options
 - Nettoyage et réorganisation de l'interface des options
 
-### 3.4.0 — Mise à jour automatique
+### 3.7.0 — Mise à jour automatique
 
 - Réactivation de `GH_UpdateAddon` : notification en jeu quand une mise à jour est disponible
 - Lien direct vers la page CurseForge / Wago
