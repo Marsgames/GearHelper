@@ -78,7 +78,9 @@ def main() -> None:
     if existing and existing != commit:
         raise SystemExit(f"❌ {tag} already exists on another commit ({existing[:7]})")
 
-    previous = previous_tag(tag)
+    previous_tag(tag)  # refuses a tag older than the released ones
+    # Same base as the CI: the closest tag in the history of the commit
+    previous = run("git", "describe", "--tags", "--abbrev=0", f"{commit}^").stdout.strip()
     published = [
         f"{addon} {toc_version(commit, addon)}"
         for addon, config in ADDONS.items()
