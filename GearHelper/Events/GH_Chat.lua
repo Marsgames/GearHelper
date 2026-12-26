@@ -2,32 +2,16 @@ function GHEvents:CHAT_MSG_LOOT(message, language, sender, channelString, target
     GearHelper:CreateLinkAskIfHeNeeds(0, message, sender, language, channelString, target, flags, unknown1, channelNumber, channelName, unknown2, counter)
 end
 
--- function GHEvents:CHAT_MSG_ADDON(prefixMessage, message, _, sender)
---     if prefixMessage ~= GearHelperVars.prefixAddon then
---         do
---             return
---         end
---     end
+function GHEvents:CHAT_MSG_ADDON(prefix, message, channel)
+    -- Since 12.0, payloads can be secret values that addons cannot read
+    if issecretvalue and (issecretvalue(prefix) or issecretvalue(message)) then
+        return
+    end
+    if prefix == GearHelperVars.prefixAddon then
+        GearHelper:ReceiveVersion(message, channel)
+    end
+end
 
---     local emetteur = ""
---     if sender:find("-") then
---         emetteur = sender:sub(0, (sender:find("-") - 1))
---     else
---         emetteur = sender
---     end
-
---     if emetteur == GetUnitName("player") then
---         do
---             return
---         end
---     end
---     local prefVersion = message:sub(0, (message:find(";") - 1))
---     if prefVersion == "answerVersion" then
---         local vVersion = message:sub(message:find(";") + 1, #message)
---         versionCible = vVersion
---         GearHelper:ReceiveAnswer(vVersion, sender)
---     end
---     if prefVersion == "askVersion" then
---         GearHelper:SendAnswerVersion()
---     end
--- end
+function GHEvents:GROUP_ROSTER_UPDATE()
+    GearHelper:BroadcastGroupVersion()
+end

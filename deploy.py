@@ -37,6 +37,7 @@ import os
 import re
 import ssl
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 import zipfile
@@ -133,6 +134,42 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
         return [latest["id"]]
     raise RuntimeError(f"No CurseForge game version found for interface {interface} ({target})")
 
+# ── Externals ─────────────────────────────────────────────────────────────────
+# The CurseForge upload API does not run the packager: libraries listed in
+# .pkgmeta have to be fetched and zipped here.
+
+def _read_externals(addon_root: str) -> dict:
+    externals, inside = {}, False
+    with open(os.path.join(addon_root, ".pkgmeta")) as f:
+        for line in f:
+            if not line.startswith((" ", "\t")):
+                inside = line.strip() == "externals:"
+            elif inside and line.strip():
+                path, url = line.strip().split(": ", 1)
+                externals[path] = url.strip()
+    return externals
+
+def _fetch_external(url: str, destination: str) -> None:
+    if url.startswith("https://repos.wowace.com/"):
+        command = ["svn", "export", "--quiet", url, destination]
+    else:
+        command = ["git", "clone", "--quiet", "--depth", "1", url, destination]
+    subprocess.run(command, check=True)
+
+def _check_loaded_files(zf: zipfile.ZipFile, addon_name: str) -> None:
+    """Fail if the .toc or embeds.xml loads a file that is not in the zip."""
+    present = set(zf.namelist())
+    toc = zf.read(f"{addon_name}/{addon_name}.toc").decode("utf-8")
+    loaded = [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]
+    embeds = f"{addon_name}/embeds.xml"
+    if embeds in present:
+        content = re.sub(r"<!--.*?-->", "", zf.read(embeds).decode("utf-8"), flags=re.DOTALL)
+        loaded += re.findall(r'<(?:Script|Include) file="([^"]+)"', content)
+
+    missing = [path for path in loaded if f"{addon_name}/{path.replace(chr(92), '/')}" not in present]
+    if missing:
+        raise RuntimeError(f"Files loaded by the addon but not packaged: {', '.join(missing)}")
+
 # ── Zip builder ───────────────────────────────────────────────────────────────
 
 _IGNORED = {".git", ".github", ".vscode", ".gitattributes", ".gitignore",
@@ -157,12 +194,16 @@ def _build_zip(addon_name: str, addon_root: str) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         _add_dir_to_zip(zf, addon_root, addon_name)
-        # Include local Libs/ if present (fetched externals for dev environments)
-        libs_dir = os.path.join(addon_root, "Libs")
-        if os.path.isdir(libs_dir):
-            print(f"  📚 Including local Libs/ from {libs_dir}")
-        else:
-            print(f"  ℹ️  No local Libs/ found — upload will rely on CurseForge dependency resolution")
+        # A local Libs/ (dev environment) wins over the download
+        if not os.path.isdir(os.path.join(addon_root, "Libs")):
+            with tempfile.TemporaryDirectory() as workdir:
+                for index, (path, url) in enumerate(_read_externals(addon_root).items()):
+                    print(f"  📚 Fetching {path}")
+                    destination = os.path.join(workdir, str(index))
+                    _fetch_external(url, destination)
+                    _add_dir_to_zip(zf, destination, f"{addon_name}/{path}")
+    with zipfile.ZipFile(buf) as zf:
+        _check_loaded_files(zf, addon_name)
     return buf.getvalue()
 
 # ── Upload ────────────────────────────────────────────────────────────────────
