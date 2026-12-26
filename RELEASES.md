@@ -4,21 +4,20 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 
 ## Publiées (taguées)
 
-| Tag | Commit | Contenu |
-| --- | --- | --- |
-| `3.3.17` | `1994c0d` | Mise à jour des .toc |
-| `3.3.18` | `4ad8e06` | Commandes slash (le workflow de release avait échoué) |
+| Tag      | Commit    | Contenu                                                                            |
+| -------- | --------- | ---------------------------------------------------------------------------------- |
+| `3.3.17` | `1994c0d` | Mise à jour des .toc                                                               |
+| `3.3.18` | `4ad8e06` | Commandes slash (le workflow de release avait échoué)                              |
 | `3.3.19` | `2614464` | Auto-équipement, Interface 120200 — GearHelper 3.3.19, GH_Utils 1.2, GH_Social 1.0 |
 
 ## Prévues
 
-| Tag | Contenu | Commit à taguer | État |
-| --- | --- | --- | --- |
-| `3.3.20` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1 (#155) | Le commit de merge de la dernière des PR #154 et #155 | #152 fusionnée, #154 et #155 ouvertes, à tester en jeu |
-| `3.3.21` | Scores sur la fiche personnage (#156) | Le commit de merge de #156 | PR ouverte, à tester en jeu |
-| `3.3.22` | Événements de quête | — | À préciser : la détection et la suggestion de récompense sont déjà dans la 3.3.20 |
-| `3.3.23` | Page de remerciements (#158) ; réorganisation des options à faire | Le merge de #158 et du passage du `.toc` en 3.3.23 | PR ouverte, à tester en jeu |
-| `3.4.0` | Notification de mise à jour (`GH_UpdateAddon`) | — | À faire |
+| Tag     | Contenu                                                                         | Commit à taguer                                       | État                                                                             |
+| ------- | ------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `3.4.0` | Récompenses de quête (#152), poids de stats 12.1.7 (#154), GH_Social 1.1 (#155) | `94d4d66` | Fusionnées (#152, #154, #155), à tester en jeu |
+| `3.5.0` | Scores sur la fiche personnage (#156)                                           | `f4b4e44` | Fusionnée, à tester en jeu |
+| `3.6.0` | Page de remerciements (#158), réorganisation des options (#159) | `19b200b` | Fusionnées (#158, #159), à tester en jeu |
+| `3.7.0` | Notification de mise à jour (`GH_UpdateAddon`)                                  | —                                                     | À faire                                                                          |
 
 ## Taguer une version
 
@@ -27,14 +26,14 @@ Quel commit reçoit quel tag, et ce qui est prévu. Le détail des fonctionnalit
 
    ```bash
    git fetch origin
-   git tag -a 3.3.20 -m "3.3.20" <commit>
-   git push origin 3.3.20
+   git tag -a 3.4.0 -m "3.4.0" <commit>
+   git push origin 3.4.0
    ```
 
 3. Pousser le tag publie sur CurseForge, en release, les addons modifiés depuis le tag précédent.
 4. Reporter le commit dans la table « Publiées ».
 
-Ne pas fusionner la PR d'une version avant que le commit de la version précédente soit identifié : après le merge de #156, le `.toc` passe en 3.3.21.
+Le `.toc` de chaque commit à taguer porte déjà le bon numéro (historique de `develop` réécrit pour cela). Taguer dans l'ordre des versions : la CI compare avec le tag précédent. Pour les prochaines versions, passer le `.toc` au bon numéro dans la PR elle-même.
 
 ## Versions des autres addons
 
