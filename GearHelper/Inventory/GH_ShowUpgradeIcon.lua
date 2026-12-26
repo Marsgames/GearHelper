@@ -99,6 +99,9 @@ local function GetNameOrID(frame)
     end
 end
 
+-- Kept outside the item buttons: writing on them taints the Blizzard code (issue #144)
+local overlays = setmetatable({}, {__mode = "k"})
+
 --- Add an upgrade icon overlay to a frame
 --- @param frame Frame The frame to add the icon to
 --- @param suffix string|nil An optional suffix to identify the frame
@@ -108,8 +111,9 @@ local function AddIconTo(frame, suffix)
         print("No frame provided to add icon")
         return
     end
-    if frame.GearHelperOverlay then
-        return
+    if overlays[frame] then
+        overlays[frame]:Show()
+        return overlays[frame]
     end
 
     if frame.GetName then
@@ -123,7 +127,7 @@ local function AddIconTo(frame, suffix)
     end
 
     local localFrame = CreateFrame("Frame", "GearHelperOverlay_" .. suffix, frame)
-    frame.GearHelperOverlay = localFrame
+    overlays[frame] = localFrame
     -- Get the frame to match the shape/size of its parent
     localFrame:SetAllPoints()
 
@@ -169,9 +173,8 @@ function GearHelper:HideUpgradeOnItemsIconsForContainer(container)
     if container == nil then return end
 
     for _, slot in pairs(container.Items) do
-        if slot and slot.GearHelperOverlay then
-            slot.GearHelperOverlay:Hide()
-            slot.GearHelperOverlay = nil
+        if slot and overlays[slot] then
+            overlays[slot]:Hide()
         end
     end
 end

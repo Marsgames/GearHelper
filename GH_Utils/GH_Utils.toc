@@ -2,7 +2,7 @@
 ## Title: GearHelper Utils
 ## Notes: Lib for GearHelper addons
 ## Author: Marsgames
-## Version: 1.2.3
+## Version: 1.2.4
 ## IconTexture: Interface\ICONS\INV_Misc_EngGizmos_37
 
 ## Category: GearHelper
