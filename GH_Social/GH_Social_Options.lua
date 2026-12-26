@@ -93,7 +93,7 @@ local optionsTable = {
                     end,
                     set = function(_, val)
                         if val then
-                            GH_Social.db.global.myNames = tostring(val .. ",")
+                            GH_Social.db.global.myNames = tostring(val)
                         end
                     end,
                     get = function()
@@ -120,17 +120,10 @@ local optionsTable = {
                     type = "toggle",
                     set = function(_, val)
                         GH_Social.db.profile.bossesKilled = val
-                        if not val then
-                            GH_Social:HideLfrButtons(RaidFinderQueueFrame)
-                            GH_Social:UnregisterEvent("LFG_UPDATE")
-                            GH_Social:UnregisterEvent("READY_CHECK")
-                        elseif RaidFinderQueueFrame then
-                            GH_Social:CreateLfrButtons(RaidFinderQueueFrame)
-                            GH_Social:UpdateButtonsAndTooltips(RaidFinderQueueFrame)
-                            GH_Social:UpdateGHLfrButton()
-                            GH_Social:UpdateSelectCursor()
-                            GH_Social:RegisterEvent("LFG_UPDATE", GHSocialEvents.LFG_UPDATE)
-                            GH_Social:RegisterEvent("READY_CHECK", GHSocialEvents.READY_CHECK)
+                        if val then
+                            GH_Social:EnableBossTracking()
+                        else
+                            GH_Social:DisableBossTracking()
                         end
                     end,
                     get = function()
