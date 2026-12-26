@@ -1,0 +1,9 @@
+## Interface: 120200
+## Title: GearHelper Tests
+## Notes: In-game tests for GearHelper, for developers only
+## Author: Marsgames
+## Version: 1.0.0
+## Category: Development Tools
+## Dependencies: GearHelper, GH_Utils, WoWUnit
+
+GH_Tests.lua
