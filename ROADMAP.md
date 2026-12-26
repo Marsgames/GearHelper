@@ -1,6 +1,6 @@
 # GearHelper — Roadmap
 
-Version publiée : **3.3.19** — commits et tags dans [RELEASES.md](RELEASES.md)
+Version publiée : **3.3.21** — commits et tags dans [RELEASES.md](RELEASES.md)
 
 ---
 
@@ -15,6 +15,15 @@ Version publiée : **3.3.19** — commits et tags dans [RELEASES.md](RELEASES.md
 
 - Réactivation de `GH_AutoEquip` : équipement automatique d'un item si le score est supérieur à l'item actuellement porté
 - Option pour activer/désactiver la fonctionnalité dans les options
+
+### 3.3.20 — Hotfix librairies ✅
+
+- Librairies Ace3 livrées avec GH_Utils
+
+### 3.3.21 — Hotfix 12.1.7 ✅
+
+- Addons compatibles avec le client 12.1.7 (Interface `120107, 120200`)
+- Suppression d'un appel à une fonction inexistante au chargement (`RegisterSlashCommands`)
 
 ### 3.4.0 — Récompenses de quête ✅
 
@@ -82,4 +91,4 @@ Intégration avec les sets d'équipement natifs du jeu — détecter automatique
 | QuestReward                  | À réactiver, lié aux events de quête                              |
 | Mise à jour automatique      | Oui, via `GH_UpdateAddon`, notification non intrusive             |
 | Monétisation                 | Non — addon gratuit, donations bienvenues                         |
-| Support Retail uniquement    | Oui — Interface 120200, pas de fork Classic prévu                 |
+| Support Retail uniquement    | Oui — Interface 120107 et 120200, pas de fork Classic prévu                 |
