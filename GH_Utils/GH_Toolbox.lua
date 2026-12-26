@@ -22,7 +22,7 @@ function GHToolbox:ReturnGoodLink(itemLink, target, tar)
         tar = ""
     end
 
-    return "|HGHWhispWhenClick:askIfHeNeed_" .. target .. "_" .. itemId .. "_|h" .. tar .. "|h"
+    return "|Haddon:GearHelper:askIfHeNeed_" .. target .. "_" .. itemId .. "_|h" .. tar .. "|h"
 end
 
 function GHToolbox:GetClassColor(classFileName)

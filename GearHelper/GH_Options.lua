@@ -307,10 +307,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_INTELLECT_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_INTELLECT_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_INTELLECT_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_INTELLECT_SHORT] = tonumber(val) or 0
                 end
             },
             Strength = {
@@ -325,10 +325,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_STRENGTH_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_STRENGTH_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_STRENGTH_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_STRENGTH_SHORT] = tonumber(val) or 0
                 end
             },
             Agility = {
@@ -343,10 +343,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_AGILITY_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_AGILITY_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_AGILITY_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_AGILITY_SHORT] = tonumber(val) or 0
                 end
             },
             Stamina = {
@@ -361,10 +361,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_STAMINA_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_STAMINA_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_STAMINA_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_STAMINA_SHORT] = tonumber(val) or 0
                 end
             },
             Haste = {
@@ -380,10 +380,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_HASTE_RATING_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_HASTE_RATING_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_HASTE_RATING_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_HASTE_RATING_SHORT] = tonumber(val) or 0
                 end
             },
             Mastery = {
@@ -398,10 +398,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_MASTERY_RATING_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_MASTERY_RATING_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_MASTERY_RATING_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_MASTERY_RATING_SHORT] = tonumber(val) or 0
                 end
             },
             Critic = {
@@ -416,10 +416,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CRIT_RATING_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_CRIT_RATING_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CRIT_RATING_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_CRIT_RATING_SHORT] = tonumber(val) or 0
                 end
             },
             Armor = {
@@ -434,10 +434,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_EXTRA_ARMOR_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_EXTRA_ARMOR_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_EXTRA_ARMOR_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_EXTRA_ARMOR_SHORT] = tonumber(val) or 0
                 end
             },
             Versatility = {
@@ -452,10 +452,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_VERSATILITY)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_VERSATILITY] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_VERSATILITY, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_VERSATILITY] = tonumber(val) or 0
                 end
             },
             Leech = {
@@ -470,10 +470,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CR_LIFESTEAL_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_CR_LIFESTEAL_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CR_LIFESTEAL_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_CR_LIFESTEAL_SHORT] = tonumber(val) or 0
                 end
             },
             Avoidance = {
@@ -488,10 +488,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CR_AVOIDANCE_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_CR_AVOIDANCE_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CR_AVOIDANCE_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_CR_AVOIDANCE_SHORT] = tonumber(val) or 0
                 end
             },
             MovementSpeed = {
@@ -506,10 +506,10 @@ local function CreateNewTemplate(templateName)
                 end,
                 type = "input",
                 get = function(info)
-                    return GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CR_SPEED_SHORT)
+                    return tostring(GearHelper.db.profile.CW[templateName][ITEM_MOD_CR_SPEED_SHORT] or 0)
                 end,
                 set = function(info, val)
-                    return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CR_SPEED_SHORT, val)
+                    GearHelper.db.profile.CW[templateName][ITEM_MOD_CR_SPEED_SHORT] = tonumber(val) or 0
                 end
             },
             ButtonDelete = {
@@ -897,10 +897,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_INTELLECT_SHORT))
+                            return tostring(v[ITEM_MOD_INTELLECT_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_INTELLECT_SHORT, val)
+                            v[ITEM_MOD_INTELLECT_SHORT] = tonumber(val) or 0
                         end
                     },
                     Strength = {
@@ -915,10 +915,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_STRENGTH_SHORT))
+                            return tostring(v[ITEM_MOD_STRENGTH_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_STRENGTH_SHORT, val)
+                            v[ITEM_MOD_STRENGTH_SHORT] = tonumber(val) or 0
                         end
                     },
                     Agility = {
@@ -933,10 +933,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_AGILITY_SHORT))
+                            return tostring(v[ITEM_MOD_AGILITY_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_AGILITY_SHORT, val)
+                            v[ITEM_MOD_AGILITY_SHORT] = tonumber(val) or 0
                         end
                     },
                     Stamina = {
@@ -951,10 +951,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_STAMINA_SHORT))
+                            return tostring(v[ITEM_MOD_STAMINA_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_STAMINA_SHORT, val)
+                            v[ITEM_MOD_STAMINA_SHORT] = tonumber(val) or 0
                         end
                     },
                     Haste = {
@@ -969,10 +969,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_HASTE_RATING_SHORT))
+                            return tostring(v[ITEM_MOD_HASTE_RATING_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_HASTE_RATING_SHORT, val)
+                            v[ITEM_MOD_HASTE_RATING_SHORT] = tonumber(val) or 0
                         end
                     },
                     Mastery = {
@@ -987,10 +987,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_MASTERY_RATING_SHORT))
+                            return tostring(v[ITEM_MOD_MASTERY_RATING_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_MASTERY_RATING_SHORT, val)
+                            v[ITEM_MOD_MASTERY_RATING_SHORT] = tonumber(val) or 0
                         end
                     },
                     Critic = {
@@ -1005,10 +1005,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CRIT_RATING_SHORT))
+                            return tostring(v[ITEM_MOD_CRIT_RATING_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CRIT_RATING_SHORT, val)
+                            v[ITEM_MOD_CRIT_RATING_SHORT] = tonumber(val) or 0
                         end
                     },
                     Armor = {
@@ -1023,10 +1023,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_EXTRA_ARMOR_SHORT))
+                            return tostring(v[ITEM_MOD_EXTRA_ARMOR_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_EXTRA_ARMOR_SHORT, val)
+                            v[ITEM_MOD_EXTRA_ARMOR_SHORT] = tonumber(val) or 0
                         end
                     },
                     Versatility = {
@@ -1041,10 +1041,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_VERSATILITY))
+                            return tostring(v[ITEM_MOD_VERSATILITY] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_VERSATILITY, val)
+                            v[ITEM_MOD_VERSATILITY] = tonumber(val) or 0
                         end
                     },
                     Leech = {
@@ -1059,10 +1059,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CR_LIFESTEAL_SHORT))
+                            return tostring(v[ITEM_MOD_CR_LIFESTEAL_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CR_LIFESTEAL_SHORT, val)
+                            v[ITEM_MOD_CR_LIFESTEAL_SHORT] = tonumber(val) or 0
                         end
                     },
                     Avoidance = {
@@ -1077,10 +1077,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CR_AVOIDANCE_SHORT))
+                            return tostring(v[ITEM_MOD_CR_AVOIDANCE_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CR_AVOIDANCE_SHORT, val)
+                            v[ITEM_MOD_CR_AVOIDANCE_SHORT] = tonumber(val) or 0
                         end
                     },
                     MovementSpeed = {
@@ -1095,10 +1095,10 @@ function GearHelper:BuildCWTable()
                         end,
                         type = "input",
                         get = function(info)
-                            return tostring(GearHelper:GetStatFromActiveTemplate(ITEM_MOD_CR_SPEED_SHORT))
+                            return tostring(v[ITEM_MOD_CR_SPEED_SHORT] or 0)
                         end,
                         set = function(info, val)
-                            return GearHelper:SetStatToActiveTemplate(ITEM_MOD_CR_SPEED_SHORT, val)
+                            v[ITEM_MOD_CR_SPEED_SHORT] = tonumber(val) or 0
                         end
                     },
                     ButtonDelete = {
