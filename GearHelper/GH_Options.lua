@@ -44,42 +44,14 @@ local ghOptionsTable = {
     type = "group",
     childGroups = "select",
     args = {
-        group1 = {
-            order = 0,
-            name = " ",
-            type = "group",
-            inline = true,
-            hidden = function()
-                return not GearHelper:IsAdmin()
-            end,
-            args = {
-                debug = {
-                    order = 1,
-                    name = "Debug",
-                    desc = GearHelper.locals["UIGHCheckBoxAddon"],
-                    type = "toggle",
-                    set = function(_, val)
-                        GearHelper.db.profile.debug.general = val
-                    end,
-                    get = function()
-                        return GearHelper.db.profile.debug.general
-                    end
-                }
-            }
-        },
-        spacer1 = {
+        equipment = {
             order = 1,
-            name = GearHelper.locals["gearOptions"],
-            type = "header"
-        },
-        group2 = {
-            order = 2,
-            name = " ",
+            name = GearHelper.locals["optionsEquipment"],
             type = "group",
             inline = true,
             args = {
                 autoEquipLootedStuff = {
-                    order = 4,
+                    order = 1,
                     name = GearHelper.locals["autoEquipLootedStuff"],
                     desc = GearHelper.locals["UIGHCheckBoxAutoEquipLootedStuff"],
                     type = "toggle",
@@ -93,13 +65,14 @@ local ghOptionsTable = {
                     end
                 },
                 printWhenEquip = {
-                    order = 5,
+                    order = 2,
                     name = GearHelper.locals["UIprintWhenEquip"],
                     disabled = function()
                         return not GearHelper.db.profile.autoEquipLooted.actual
                     end,
-                    desc = "Enables / disables print when equip",
+                    desc = GearHelper.locals["UIprintWhenEquipDescription"],
                     type = "toggle",
+                    width = "double",
                     set = function(_, val)
                         GearHelper.db.profile.printWhenEquip = val
                     end,
@@ -107,95 +80,81 @@ local ghOptionsTable = {
                         return GearHelper.db.profile.printWhenEquip
                     end
                 },
-                askLootRaid = {
-                    order = 6,
-                    name = GearHelper.locals["lootInRaidAlert"],
-                    desc = GearHelper.locals["UIGHCheckBoxlootInRaidAlert"],
-                    type = "toggle",
-                    set = function(_, val)
-                        GearHelper.db.profile.askLootRaid = val
-                    end,
-                    get = function()
-                        return GearHelper.db.profile.askLootRaid
-                    end,
-                    width = "double"
-                },
-                -- autoEquipWhenSwitchSpe = {
-                --     order = 7,
-                --     name = GearHelper.locals["autoEquipSpecChangedStuff"],
-                --     desc = GearHelper.locals["UIGHCheckBoxAutoEquipWhenSwitchSpe"],
-                --     type = "toggle",
-                --     set = function(_, val)
-                --         GearHelper.db.profile.autoEquipWhenSwitchSpe = val
-                --     end,
-                --     get = function()
-                --         return GearHelper.db.profile.autoEquipWhenSwitchSpe
-                --     end,
-                --     width = "double"
-                -- },
                 computeNotEquippable = {
-                    order = 8,
+                    order = 3,
                     name = GearHelper.locals["UIGlobalComputeNotEquippable"],
                     desc = GearHelper.locals["UIGlobalComputeNotEquippableDescription"],
                     type = "toggle",
+                    width = "double",
                     set = function(_, val)
                         GearHelper.db.profile.computeNotEquippable = val
                     end,
                     get = function()
                         return GearHelper.db.profile.computeNotEquippable
-                    end,
-                    width = "double"
+                    end
                 }
             }
         },
-        spacer2 = {
-            order = 3,
-            name = GearHelper.locals["secondaryOptions"],
-            type = "header"
-        },
-        group3 = {
-            order = 4,
-            name = " ",
+        display = {
+            order = 2,
+            name = GearHelper.locals["optionsDisplay"],
             type = "group",
             inline = true,
             args = {
-                autoSell = {
-                    order = 0,
-                    name = GearHelper.locals["sellGrey"],
-                    desc = GearHelper.locals["UIGHCheckBoxSellGrey"],
-                    type = "toggle",
-                    set = function(_, val)
-                        GearHelper.db.profile.sellGreyItems = val
-                    end,
-                    get = function()
-                        return GearHelper.db.profile.sellGreyItems
-                    end
-                },
-                autoAcceptQuestReward = {
-                    order = 1,
-                    name = GearHelper.locals["questRewars"],
-                    desc = GearHelper.locals["UIGHCheckBoxAutoAcceptQuestReward"],
-                    type = "toggle",
-                    set = function(_, val)
-                        GearHelper.db.profile.autoAcceptQuestReward = val
-                    end,
-                    get = function()
-                        return GearHelper.db.profile.autoAcceptQuestReward
-                    end,
-                    width = "double"
-                },
                 showCharacterScore = {
-                    order = 1.5,
+                    order = 1,
                     name = GearHelper.locals["showCharacterScore"],
                     type = "toggle",
+                    width = "double",
                     set = function(_, val)
                         GearHelper.db.profile.showCharacterScore = val
                         GearHelper:UpdateCharacterScores()
                     end,
                     get = function()
                         return GearHelper.db.profile.showCharacterScore
+                    end
+                }
+            }
+        },
+        quests = {
+            order = 3,
+            name = GearHelper.locals["optionsQuests"],
+            type = "group",
+            inline = true,
+            args = {
+                autoAcceptQuestReward = {
+                    order = 1,
+                    name = GearHelper.locals["questRewars"],
+                    desc = GearHelper.locals["UIGHCheckBoxAutoAcceptQuestReward"],
+                    type = "toggle",
+                    width = "double",
+                    set = function(_, val)
+                        GearHelper.db.profile.autoAcceptQuestReward = val
                     end,
-                    width = "double"
+                    get = function()
+                        return GearHelper.db.profile.autoAcceptQuestReward
+                    end
+                }
+            }
+        },
+        merchant = {
+            order = 4,
+            name = GearHelper.locals["optionsMerchant"],
+            type = "group",
+            inline = true,
+            args = {
+                autoSell = {
+                    order = 1,
+                    name = GearHelper.locals["sellGrey"],
+                    desc = GearHelper.locals["UIGHCheckBoxSellGrey"],
+                    type = "toggle",
+                    width = "double",
+                    set = function(_, val)
+                        GearHelper.db.profile.sellGreyItems = val
+                    end,
+                    get = function()
+                        return GearHelper.db.profile.sellGreyItems
+                    end
                 },
                 autoRepair = {
                     order = 2,
@@ -215,6 +174,50 @@ local ghOptionsTable = {
                     end,
                     style = "dropdown",
                     width = "double"
+                }
+            }
+        },
+        raid = {
+            order = 5,
+            name = GearHelper.locals["optionsRaid"],
+            type = "group",
+            inline = true,
+            args = {
+                askLootRaid = {
+                    order = 1,
+                    name = GearHelper.locals["lootInRaidAlert"],
+                    desc = GearHelper.locals["UIGHCheckBoxlootInRaidAlert"],
+                    type = "toggle",
+                    width = "double",
+                    set = function(_, val)
+                        GearHelper.db.profile.askLootRaid = val
+                    end,
+                    get = function()
+                        return GearHelper.db.profile.askLootRaid
+                    end
+                }
+            }
+        },
+        group1 = {
+            order = 100,
+            name = " ",
+            type = "group",
+            inline = true,
+            hidden = function()
+                return not GearHelper:IsAdmin()
+            end,
+            args = {
+                debug = {
+                    order = 1,
+                    name = "Debug",
+                    desc = GearHelper.locals["UIGHCheckBoxAddon"],
+                    type = "toggle",
+                    set = function(_, val)
+                        GearHelper.db.profile.debug.general = val
+                    end,
+                    get = function()
+                        return GearHelper.db.profile.debug.general
+                    end
                 }
             }
         }
