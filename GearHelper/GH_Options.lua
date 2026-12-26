@@ -184,6 +184,19 @@ local ghOptionsTable = {
                     end,
                     width = "double"
                 },
+                showCharacterScore = {
+                    order = 1.5,
+                    name = GearHelper.locals["showCharacterScore"],
+                    type = "toggle",
+                    set = function(_, val)
+                        GearHelper.db.profile.showCharacterScore = val
+                        GearHelper:UpdateCharacterScores()
+                    end,
+                    get = function()
+                        return GearHelper.db.profile.showCharacterScore
+                    end,
+                    width = "double"
+                },
                 autoRepair = {
                     order = 2,
                     name = GearHelper.locals["auto-repair"],

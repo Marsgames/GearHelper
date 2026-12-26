@@ -42,6 +42,10 @@ end
 --     GearHelper:ShowUpgradeOnItemsIcons()
 -- end
 
+function GHEvents:PLAYER_EQUIPMENT_CHANGED()
+    GearHelper:UpdateCharacterScores()
+end
+
 function GHEvents:PLAYER_REGEN_ENABLED()
     GearHelper:TriggerAutoEquip()
 end
