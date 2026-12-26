@@ -100,6 +100,7 @@ L["UIGHCheckBoxlootInRaidAlert"] = "Enable / disable option to be informed if so
 L["UIprintWhenEquip"] = "Tell me when an item is equipped"
 L["autoEquipMessage"] = "Equipping %s"
 L["characterScore"] = "Gear score: %.0f"
+L["newVersionAvailable"] = "GearHelper %s is available (you have %s): %s"
 L["showCharacterScore"] = "Show gear scores on the character frame"
 L["UIprintWhenEquipDescription"] = "Print a message in the chat when an item is equipped automatically"
 L["optionsRaid"] = "Raid"
