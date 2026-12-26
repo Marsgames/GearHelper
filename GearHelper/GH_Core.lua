@@ -34,6 +34,7 @@ end
 function GearHelper:OnEnable()
     print(GHToolbox:ColorizeString(self.locals["Addon"], "LightGreen") .. GHToolbox:ColorizeString(self.locals["ActivatedGreen"], "LightGreen"))
     print(GHToolbox:ColorizeString(self.locals["merci"], "LightGreen"))
+    C_ChatInfo.RegisterAddonMessagePrefix(GearHelperVars.prefixAddon)
     GHEvents:RegisterEvents()
     self:HookItemTooltip()
     self:HookMoneyTooltip()

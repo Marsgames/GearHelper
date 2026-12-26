@@ -36,7 +36,8 @@ Version publiée : **3.3.19** — commits et tags dans [RELEASES.md](RELEASES.md
 ### 3.7.0 — Mise à jour automatique
 
 - Réactivation de `GH_UpdateAddon` : notification en jeu quand une mise à jour est disponible
-- Lien direct vers la page CurseForge / Wago
+- Lien vers la page CurseForge dans le message
+- La version la plus récente est détectée auprès de la guilde et du groupe
 
 ---
 
