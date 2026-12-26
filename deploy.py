@@ -156,18 +156,16 @@ def _fetch_external(url: str, destination: str) -> None:
         command = ["git", "clone", "--quiet", "--depth", "1", url, destination]
     subprocess.run(command, check=True)
 
-def _check_loaded_files(zf: zipfile.ZipFile, addon_name: str, addon_root: str) -> None:
+def _check_loaded_files(zf: zipfile.ZipFile, addon_name: str) -> None:
     """Fail if the .toc or embeds.xml loads a file that is not in the zip."""
-    loaded = []
-    with open(os.path.join(addon_root, f"{addon_name}.toc"), encoding="utf-8") as f:
-        loaded += [line.strip() for line in f if line.strip() and not line.startswith("#")]
-    embeds = os.path.join(addon_root, "embeds.xml")
-    if os.path.exists(embeds):
-        with open(embeds, encoding="utf-8") as f:
-            content = re.sub(r"<!--.*?-->", "", f.read(), flags=re.DOTALL)
+    present = set(zf.namelist())
+    toc = zf.read(f"{addon_name}/{addon_name}.toc").decode("utf-8")
+    loaded = [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]
+    embeds = f"{addon_name}/embeds.xml"
+    if embeds in present:
+        content = re.sub(r"<!--.*?-->", "", zf.read(embeds).decode("utf-8"), flags=re.DOTALL)
         loaded += re.findall(r'<(?:Script|Include) file="([^"]+)"', content)
 
-    present = set(zf.namelist())
     missing = [path for path in loaded if f"{addon_name}/{path.replace(chr(92), '/')}" not in present]
     if missing:
         raise RuntimeError(f"Files loaded by the addon but not packaged: {', '.join(missing)}")
@@ -204,7 +202,8 @@ def _build_zip(addon_name: str, addon_root: str) -> bytes:
                     destination = os.path.join(workdir, str(index))
                     _fetch_external(url, destination)
                     _add_dir_to_zip(zf, destination, f"{addon_name}/{path}")
-        _check_loaded_files(zf, addon_name, addon_root)
+    with zipfile.ZipFile(buf) as zf:
+        _check_loaded_files(zf, addon_name)
     return buf.getvalue()
 
 # ── Upload ────────────────────────────────────────────────────────────────────
