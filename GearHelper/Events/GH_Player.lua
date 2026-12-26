@@ -22,6 +22,11 @@ function GHEvents:PLAYER_ENTERING_WORLD()
     GearHelper:UpdateItemsInBags(0)
 
     GearHelper:ScanCharacter()
+
+    -- Guild information is not available right away at login
+    C_Timer.After(10, function()
+        GearHelper:BroadcastVersion()
+    end)
 end
 
 -- function GHEvents:ACTIVE_TALENT_GROUP_CHANGED()
