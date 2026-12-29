@@ -19,16 +19,53 @@ end
 function GH_Social:OnEnable()
     GHSocialEvents:RegisterEvents()
 
-    if self.db.profile.bossesKilled and RaidFinderQueueFrame then
-        self:CreateLfrButtons(RaidFinderQueueFrame)
-        self:UpdateButtonsAndTooltips(RaidFinderQueueFrame)
-        self:UpdateGHLfrButton()
-        self:UpdateSelectCursor()
+    if RaidFinderQueueFrame then
+        -- Les kills et la liste des raids ne sont pas toujours connus au login
+        RaidFinderQueueFrame:HookScript(
+            "OnShow",
+            function()
+                GH_Social:RefreshBossTracking()
+            end
+        )
+    end
+
+    if self.db.profile.bossesKilled then
+        self:EnableBossTracking()
     end
 end
 
 function GH_Social:OnDisable()
     GHSocialEvents:UnregisterEvents()
+end
+
+function GH_Social:EnableBossTracking()
+    self:RegisterEvent("LFG_UPDATE", GHSocialEvents.LFG_UPDATE)
+    self:RegisterEvent("LFG_LOCK_INFO_RECEIVED", GHSocialEvents.LFG_UPDATE)
+    RequestLFDPlayerLockInfo()
+    self:RefreshBossTracking()
+end
+
+function GH_Social:DisableBossTracking()
+    self:UnregisterEvent("LFG_UPDATE")
+    self:UnregisterEvent("LFG_LOCK_INFO_RECEIVED")
+    if RaidFinderQueueFrame then
+        self:HideLfrButtons(RaidFinderQueueFrame)
+    end
+end
+
+function GH_Social:RefreshBossTracking()
+    if not self.db.profile.bossesKilled or not RaidFinderQueueFrame then
+        return
+    end
+
+    self:CreateLfrButtons(RaidFinderQueueFrame)
+    self:UpdateButtonsAndTooltips(RaidFinderQueueFrame)
+    self:UpdateGHLfrButton()
+    self:UpdateSelectCursor()
+end
+
+function GH_Social:IsMe(sender)
+    return Ambiguate(sender or "", "none") == UnitName("player")
 end
 
 function GH_Social:SetInviteMessage(newMessage)
@@ -40,7 +77,7 @@ function GH_Social:SetInviteMessage(newMessage)
 end
 
 function GH_Social:ShowMessageSMN(channel, sender, msg)
-    if not self.db.profile.sayMyName or not msg then
+    if not self.db.profile.sayMyName or not msg or self:IsMe(sender) then
         return
     end
 
@@ -50,7 +87,9 @@ function GH_Social:ShowMessageSMN(channel, sender, msg)
     end
 
     for _, name in ipairs(arrayNames) do
-        if string.match(msg:lower(), name:lower()) then
+        name = strtrim(name):lower()
+        -- Recherche littérale : un nom n'est pas un motif Lua
+        if name ~= "" and string.find(msg:lower(), name, 1, true) then
             UIErrorsFrame:AddMessage(channel .. " [" .. sender .. "]: " .. msg, 0.0, 1.0, 0.0)
             PlaySound(5275, "Master")
             return

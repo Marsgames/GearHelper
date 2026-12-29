@@ -19,9 +19,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      # repos.wowace.com serves the libraries over SVN
+      - run: sudo apt-get update && sudo apt-get install -y subversion
+
       - name: Check CurseForge token
         if: github.event_name == 'workflow_dispatch'
-        run: python deploy.py --check
+        run: python deploy.py --check && python deploy.py --dry-run
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
 

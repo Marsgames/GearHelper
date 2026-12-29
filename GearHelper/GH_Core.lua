@@ -38,7 +38,7 @@ function GearHelper:OnEnable()
     self:HookItemTooltip()
     self:HookMoneyTooltip()
     self:HookBagOpen()
-    self:RegisterSlashCommands()
+    self:HookQuestRewards()
 end
 
 function GearHelper:OnDisable()

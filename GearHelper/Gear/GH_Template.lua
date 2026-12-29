@@ -152,401 +152,401 @@ local baseStatTemplates = {
     -- DEATH KNIGHT BLOOD --
     [250] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 29.16,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 23.05,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 20.22,
-            [ITEM_MOD_VERSATILITY] = 20.03,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 15.52
+            [ITEM_MOD_STRENGTH_SHORT] = 29.30,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 23.00,
+            [ITEM_MOD_VERSATILITY] = 23.00,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 22.60,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 18.20
         }
     },
     -- DEATH KNIGHT FROST --
     [251] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 63.01,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 48.79,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 46.72,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 41.10,
-            [ITEM_MOD_VERSATILITY] = 12.71
+            [ITEM_MOD_STRENGTH_SHORT] = 73.70,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 62.80,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 49.00,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 44.30,
+            [ITEM_MOD_VERSATILITY] = 34.00
         }
     },
     -- DEATH KNIGHT UNHOLY --
     [252] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 54.21,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 40.40,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 38.05,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 31.30,
-            [ITEM_MOD_VERSATILITY] = 19.02
+            [ITEM_MOD_STRENGTH_SHORT] = 62.90,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 52.30,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 40.20,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 36.20,
+            [ITEM_MOD_VERSATILITY] = 35.00
         }
     },
     -- DEMON HUNTER HAVOC --
     [577] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 51.13,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 36.94,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 34.62,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 33.58,
-            [ITEM_MOD_VERSATILITY] = 25.81
+            [ITEM_MOD_AGILITY_SHORT] = 70.50,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 46.80,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 41.80,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 40.60,
+            [ITEM_MOD_VERSATILITY] = 36.00
         }
     },
     -- DEMON HUNTER VENGEANCE --
     [581] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 33.75,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 23.05,
-            [ITEM_MOD_VERSATILITY] = 21.86,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 21.37,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 20.18
+            [ITEM_MOD_AGILITY_SHORT] = 39.10,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 26.60,
+            [ITEM_MOD_VERSATILITY] = 25.40,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 25.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 20.80
         }
     },
     -- DEMON HUNTER DEVOURER --
     [1480] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 57.68,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 51.03,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 39.90,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 37.17,
-            [ITEM_MOD_VERSATILITY] = 30.52
+            [ITEM_MOD_INTELLECT_SHORT] = 79.40,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 71.50,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 60.30,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 48.80,
+            [ITEM_MOD_VERSATILITY] = 42.80
         }
     },
     -- DRUID BALANCE --
     [102] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 51.63,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 34.57,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 31.74,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 26.87,
-            [ITEM_MOD_VERSATILITY] = 19.53
+            [ITEM_MOD_INTELLECT_SHORT] = 55.80,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 36.50,
+            [ITEM_MOD_VERSATILITY] = 36.50,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 35.20,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 31.40
         }
     },
     -- DRUID FERAL --
     [103] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 48.10,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 32.58,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 32.35,
-            [ITEM_MOD_VERSATILITY] = 32.32,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 30.24
+            [ITEM_MOD_AGILITY_SHORT] = 68.50,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 44.10,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 41.40,
+            [ITEM_MOD_VERSATILITY] = 40.50,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 37.60
         }
     },
     -- DRUID GUARDIAN --
     [104] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 27.94,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 23.65,
-            [ITEM_MOD_VERSATILITY] = 17.60,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 15.74,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 14.97
+            [ITEM_MOD_AGILITY_SHORT] = 33.30,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 22.60,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 20.40,
+            [ITEM_MOD_VERSATILITY] = 19.70,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 19.60
         }
     },
     -- DRUID RESTORATION --
     [105] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 15.20,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 12.80,
-            [ITEM_MOD_VERSATILITY] = 10.50,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 9.30
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 42.00,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 36.77,
+            [ITEM_MOD_VERSATILITY] = 31.68,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 30.00
         }
     },
     -- EVOKER AUGMENTATION --
     [1473] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 15.82,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 10.63,
-            [ITEM_MOD_VERSATILITY] = 9.83,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 8.52,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 0.53
+            [ITEM_MOD_INTELLECT_SHORT] = 36.40,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 23.60,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 20.40,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 17.70,
+            [ITEM_MOD_VERSATILITY] = 12.80
         }
     },
     -- EVOKER DEVASTATION --
     [1467] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 56.96,
-            [ITEM_MOD_VERSATILITY] = 33.15,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 32.81,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 32.31,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 31.64
+            [ITEM_MOD_INTELLECT_SHORT] = 58.80,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 36.40,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 36.20,
+            [ITEM_MOD_VERSATILITY] = 35.10,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.60
         }
     },
     -- EVOKER PRESERVATION --
     [1468] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 15.50,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 12.30,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 10.80,
-            [ITEM_MOD_VERSATILITY] = 9.20
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_VERSATILITY] = 42.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 38.68,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 35.06,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.00
         }
     },
     -- HUNTER BEAST MASTERY --
     [253] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 57.72,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 46.72,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 35.52,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 34.16,
-            [ITEM_MOD_VERSATILITY] = 27.61
+            [ITEM_MOD_AGILITY_SHORT] = 70.30,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 46.10,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 45.40,
+            [ITEM_MOD_VERSATILITY] = 38.40,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 36.70
         }
     },
     -- HUNTER MARKSMANSHIP --
     [254] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 55.78,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 36.44,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 34.90,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 34.81,
-            [ITEM_MOD_VERSATILITY] = 25.73
+            [ITEM_MOD_AGILITY_SHORT] = 60.80,
+            [ITEM_MOD_VERSATILITY] = 39.50,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 36.40,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 35.20,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 33.80
         }
     },
     -- HUNTER SURVIVAL --
     [255] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 55.58,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 48.21,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 43.21,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 41.13,
-            [ITEM_MOD_VERSATILITY] = 25.76
+            [ITEM_MOD_AGILITY_SHORT] = 65.30,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 55.50,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 53.80,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 48.30,
+            [ITEM_MOD_VERSATILITY] = 36.50
         }
     },
     -- MAGE ARCANE --
     [62] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 49.53,
-            [ITEM_MOD_VERSATILITY] = 30.41,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 29.02,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 28.15,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 25.61
+            [ITEM_MOD_INTELLECT_SHORT] = 60.50,
+            [ITEM_MOD_VERSATILITY] = 37.40,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 35.60,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 34.70,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 33.40
         }
     },
     -- MAGE FIRE --
     [63] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 57.63,
-            [ITEM_MOD_VERSATILITY] = 34.29,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 31.44,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.48,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 17.21
+            [ITEM_MOD_INTELLECT_SHORT] = 68.30,
+            [ITEM_MOD_VERSATILITY] = 39.60,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 36.10,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 35.30,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 20.90
         }
     },
     -- MAGE FROST --
     [64] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 54.30,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 32.13,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 31.14,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 30.73,
-            [ITEM_MOD_VERSATILITY] = 19.21
+            [ITEM_MOD_INTELLECT_SHORT] = 65.80,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 43.10,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 37.90,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 35.50,
+            [ITEM_MOD_VERSATILITY] = 35.50
         }
     },
     -- MONK BREWMASTER --
     [268] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 22.20,
-            [ITEM_MOD_VERSATILITY] = 13.67,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 12.82,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 11.90,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 11.43
+            [ITEM_MOD_AGILITY_SHORT] = 32.40,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 23.60,
+            [ITEM_MOD_VERSATILITY] = 21.30,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 17.10,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 9.10
         }
     },
     -- MONK MISTWEAVER --
     [270] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 15.20,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 12.80,
-            [ITEM_MOD_VERSATILITY] = 10.50,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 8.30
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 42.00,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 34.63,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 31.80,
+            [ITEM_MOD_VERSATILITY] = 30.00
         }
     },
     -- MONK WINDWALKER --
     [269] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 42.94,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 30.55,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 28.57,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 27.22,
-            [ITEM_MOD_VERSATILITY] = 23.00
+            [ITEM_MOD_AGILITY_SHORT] = 64.30,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 44.10,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 43.80,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 39.30,
+            [ITEM_MOD_VERSATILITY] = 33.90
         }
     },
     -- PALADIN HOLY --
     [65] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 15.30,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 12.70,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 12.70,
-            [ITEM_MOD_VERSATILITY] = 10.50
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_VERSATILITY] = 42.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 38.21,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 32.67,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.00
         }
     },
     -- PALADIN PROTECTION --
     [66] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 31.68,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 19.59,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 19.02,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 17.41,
-            [ITEM_MOD_VERSATILITY] = 14.61
+            [ITEM_MOD_STRENGTH_SHORT] = 45.40,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 28.70,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 28.60,
+            [ITEM_MOD_VERSATILITY] = 28.50,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 26.60
         }
     },
     -- PALADIN RETRIBUTION --
     [70] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 42.41,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 35.06,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.05,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 27.10,
-            [ITEM_MOD_VERSATILITY] = 20.45
+            [ITEM_MOD_STRENGTH_SHORT] = 60.30,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 44.10,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 40.20,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 36.30,
+            [ITEM_MOD_VERSATILITY] = 33.80
         }
     },
     -- PRIEST DISCIPLINE --
     [256] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 15.20,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 12.80,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 9.50,
-            [ITEM_MOD_VERSATILITY] = 8.30
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 42.00,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 35.19,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 33.52,
+            [ITEM_MOD_VERSATILITY] = 30.00
         }
     },
     -- PRIEST HOLY --
     [257] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 15.20,
-            [ITEM_MOD_VERSATILITY] = 14.80,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 12.50,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 10.30
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 42.00,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 40.04,
+            [ITEM_MOD_VERSATILITY] = 36.80,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.00
         }
     },
     -- PRIEST SHADOW --
     [258] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 62.88,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 37.40,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 33.66,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 31.38,
-            [ITEM_MOD_VERSATILITY] = 24.41
+            [ITEM_MOD_INTELLECT_SHORT] = 67.20,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 47.00,
+            [ITEM_MOD_VERSATILITY] = 43.90,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 40.70,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 40.40
         }
     },
     -- ROGUE ASSASSINATION --
     [259] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 58.05,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 39.14,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 36.46,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 32.87,
-            [ITEM_MOD_VERSATILITY] = 25.65
+            [ITEM_MOD_AGILITY_SHORT] = 64.40,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 44.60,
+            [ITEM_MOD_VERSATILITY] = 43.80,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 42.20,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 40.50
         }
     },
     -- ROGUE OUTLAW --
     [260] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 59.00,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 40.81,
-            [ITEM_MOD_VERSATILITY] = 37.12,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 33.84,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 25.14
+            [ITEM_MOD_AGILITY_SHORT] = 63.20,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 47.00,
+            [ITEM_MOD_VERSATILITY] = 38.90,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 30.20,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 27.00
         }
     },
     -- ROGUE SUBTLETY --
     [261] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 67.12,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 50.53,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 45.77,
-            [ITEM_MOD_VERSATILITY] = 44.41,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 33.23
+            [ITEM_MOD_AGILITY_SHORT] = 67.70,
+            [ITEM_MOD_VERSATILITY] = 44.30,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 41.70,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 41.40,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 38.90
         }
     },
     -- SHAMAN ELEMENTAL --
     [262] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 61.90,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 42.60,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 39.73,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 36.38,
-            [ITEM_MOD_VERSATILITY] = 29.99
+            [ITEM_MOD_INTELLECT_SHORT] = 67.80,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 44.70,
+            [ITEM_MOD_VERSATILITY] = 43.10,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 41.30,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 41.30
         }
     },
     -- SHAMAN ENHANCEMENT --
     [263] = {
         ["NOX"] = {
-            [ITEM_MOD_AGILITY_SHORT] = 57.52,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 36.34,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 35.55,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 34.22,
-            [ITEM_MOD_VERSATILITY] = 21.47
+            [ITEM_MOD_AGILITY_SHORT] = 66.20,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 47.00,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 45.00,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 41.10,
+            [ITEM_MOD_VERSATILITY] = 34.90
         }
     },
     -- SHAMAN RESTORATION --
     [264] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 19.00,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 15.20,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 12.50,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 10.80,
-            [ITEM_MOD_VERSATILITY] = 10.80
+            [ITEM_MOD_INTELLECT_SHORT] = 60.00,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 42.00,
+            [ITEM_MOD_VERSATILITY] = 36.12,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 33.26,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 30.00
         }
     },
     -- WARLOCK AFFLICTION --
     [265] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 53.30,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 33.59,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 32.77,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 32.12,
-            [ITEM_MOD_VERSATILITY] = 27.16
+            [ITEM_MOD_INTELLECT_SHORT] = 74.50,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 44.40,
+            [ITEM_MOD_VERSATILITY] = 41.50,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 40.90,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 40.60
         }
     },
     -- WARLOCK DEMONOLOGY --
     [266] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 48.38,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 27.80,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 27.31,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 25.99,
-            [ITEM_MOD_VERSATILITY] = 23.92
+            [ITEM_MOD_INTELLECT_SHORT] = 68.90,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 39.50,
+            [ITEM_MOD_VERSATILITY] = 39.40,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 38.90,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 34.20
         }
     },
     -- WARLOCK DESTRUCTION --
     [267] = {
         ["NOX"] = {
-            [ITEM_MOD_INTELLECT_SHORT] = 62.54,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 39.88,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 32.73,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 31.46,
-            [ITEM_MOD_VERSATILITY] = 24.82
+            [ITEM_MOD_INTELLECT_SHORT] = 68.80,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 41.30,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 38.30,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 36.70,
+            [ITEM_MOD_VERSATILITY] = 36.40
         }
     },
     -- WARRIOR ARMS --
     [71] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 47.45,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 44.18,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 35.59,
-            [ITEM_MOD_VERSATILITY] = 34.87,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 34.09
+            [ITEM_MOD_STRENGTH_SHORT] = 57.00,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 46.60,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 45.30,
+            [ITEM_MOD_VERSATILITY] = 44.70,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 43.10
         }
     },
     -- WARRIOR FURY --
     [72] = {
         ["NOX"] = {
-            [ITEM_MOD_HASTE_RATING_SHORT] = 47.33,
-            [ITEM_MOD_STRENGTH_SHORT] = 46.25,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 38.29,
-            [ITEM_MOD_VERSATILITY] = 36.36,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 27.26
+            [ITEM_MOD_STRENGTH_SHORT] = 57.30,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 54.70,
+            [ITEM_MOD_VERSATILITY] = 44.80,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 43.10,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 39.70
         }
     },
     -- WARRIOR PROTECTION --
     [73] = {
         ["NOX"] = {
-            [ITEM_MOD_STRENGTH_SHORT] = 28.87,
-            [ITEM_MOD_HASTE_RATING_SHORT] = 22.51,
-            [ITEM_MOD_MASTERY_RATING_SHORT] = 16.99,
-            [ITEM_MOD_VERSATILITY] = 15.76,
-            [ITEM_MOD_CRIT_RATING_SHORT] = 13.34
+            [ITEM_MOD_STRENGTH_SHORT] = 41.70,
+            [ITEM_MOD_VERSATILITY] = 29.50,
+            [ITEM_MOD_CRIT_RATING_SHORT] = 28.60,
+            [ITEM_MOD_MASTERY_RATING_SHORT] = 28.10,
+            [ITEM_MOD_HASTE_RATING_SHORT] = 24.50
         }
     }
 }

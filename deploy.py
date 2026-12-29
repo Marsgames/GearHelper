@@ -37,6 +37,7 @@ import os
 import re
 import ssl
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 import zipfile
@@ -102,6 +103,10 @@ def _read_toc_field(toc_path: str, field: str) -> str:
                 return m.group(1).strip()
     raise RuntimeError(f"Field '{field}' not found in {toc_path}")
 
+def _read_interfaces(toc_path: str) -> list:
+    """'## Interface: 120107, 120200' -> [120107, 120200]"""
+    return [int(v) for v in _read_toc_field(toc_path, "Interface").split(",")]
+
 def _interface_to_semver(interface: int) -> str:
     major = interface // 10000
     minor = (interface % 10000) // 100
@@ -131,12 +136,52 @@ def _fetch_game_version_ids(token: str, interface: int) -> list:
         latest = retail[-1]
         print(f"  ⚠️  No exact match for {target}, using latest: {latest['name']}")
         return [latest["id"]]
-    raise RuntimeError(f"No CurseForge game version found for interface {interface} ({target})")
+    raise RuntimeError(f"No CurseForge game version found for interface {interfaces} ({target})")
+
+def _fetch_all_game_version_ids(token: str, interfaces: list) -> list:
+    ids = [i for interface in interfaces for i in _fetch_game_version_ids(token, interface)]
+    return list(dict.fromkeys(ids))
+
+# ── Externals ─────────────────────────────────────────────────────────────────
+# The CurseForge upload API does not run the packager: libraries listed in
+# .pkgmeta have to be fetched and zipped here.
+
+def _read_externals(addon_root: str) -> dict:
+    externals, inside = {}, False
+    with open(os.path.join(addon_root, ".pkgmeta")) as f:
+        for line in f:
+            if not line.startswith((" ", "\t")):
+                inside = line.strip() == "externals:"
+            elif inside and line.strip():
+                path, url = line.strip().split(": ", 1)
+                externals[path] = url.strip()
+    return externals
+
+def _fetch_external(url: str, destination: str) -> None:
+    if url.startswith("https://repos.wowace.com/"):
+        command = ["svn", "export", "--quiet", url, destination]
+    else:
+        command = ["git", "clone", "--quiet", "--depth", "1", url, destination]
+    subprocess.run(command, check=True)
+
+def _check_loaded_files(zf: zipfile.ZipFile, addon_name: str) -> None:
+    """Fail if the .toc or embeds.xml loads a file that is not in the zip."""
+    present = set(zf.namelist())
+    toc = zf.read(f"{addon_name}/{addon_name}.toc").decode("utf-8")
+    loaded = [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]
+    embeds = f"{addon_name}/embeds.xml"
+    if embeds in present:
+        content = re.sub(r"<!--.*?-->", "", zf.read(embeds).decode("utf-8"), flags=re.DOTALL)
+        loaded += re.findall(r'<(?:Script|Include) file="([^"]+)"', content)
+
+    missing = [path for path in loaded if f"{addon_name}/{path.replace(chr(92), '/')}" not in present]
+    if missing:
+        raise RuntimeError(f"Files loaded by the addon but not packaged: {', '.join(missing)}")
 
 # ── Zip builder ───────────────────────────────────────────────────────────────
 
 _IGNORED = {".git", ".github", ".vscode", ".gitattributes", ".gitignore",
-            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh",
+            ".luacheckrc", "README.md", "ROADMAP.md", "deploy.py", "deploy.sh", "release.py", "tests",
             "__pycache__", ".pkgmeta", ".DS_Store", "Scraper"}
 
 def _should_ignore(name: str) -> bool:
@@ -157,12 +202,16 @@ def _build_zip(addon_name: str, addon_root: str) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
         _add_dir_to_zip(zf, addon_root, addon_name)
-        # Include local Libs/ if present (fetched externals for dev environments)
-        libs_dir = os.path.join(addon_root, "Libs")
-        if os.path.isdir(libs_dir):
-            print(f"  📚 Including local Libs/ from {libs_dir}")
-        else:
-            print(f"  ℹ️  No local Libs/ found — upload will rely on CurseForge dependency resolution")
+        # A local Libs/ (dev environment) wins over the download
+        if not os.path.isdir(os.path.join(addon_root, "Libs")):
+            with tempfile.TemporaryDirectory() as workdir:
+                for index, (path, url) in enumerate(_read_externals(addon_root).items()):
+                    print(f"  📚 Fetching {path}")
+                    destination = os.path.join(workdir, str(index))
+                    _fetch_external(url, destination)
+                    _add_dir_to_zip(zf, destination, f"{addon_name}/{path}")
+    with zipfile.ZipFile(buf) as zf:
+        _check_loaded_files(zf, addon_name)
     return buf.getvalue()
 
 # ── Upload ────────────────────────────────────────────────────────────────────
@@ -179,15 +228,15 @@ def upload_addon(addon_name: str, dry_run: bool = False) -> str:
         return "skipped"
 
     token     = _cf_token()
-    interface = int(_read_toc_field(toc_path, "Interface"))
+    interfaces = _read_interfaces(toc_path)
     version   = _read_toc_field(toc_path, "Version")
 
-    print(f"\n📦 [{addon_name}] v{version} — interface {interface}")
+    print(f"\n📦 [{addon_name}] v{version} — interface {interfaces}")
     if dry_run:
         game_version_ids = ["(skipped in dry-run)"]
     else:
         print(f"  Fetching CurseForge game version IDs...")
-        game_version_ids = _fetch_game_version_ids(token, interface)
+        game_version_ids = _fetch_all_game_version_ids(token, interfaces)
 
     print(f"  Building zip...")
     zip_bytes = _build_zip(addon_name, addon_root)
@@ -234,19 +283,32 @@ def upload_addon(addon_name: str, dry_run: bool = False) -> str:
 
 # ── Checks ────────────────────────────────────────────────────────────────────
 
-def changed_since(addon_name: str, ref: str) -> bool:
+def resolve_commit(ref: str) -> str:
+    """Validate a tag or commit name and return its SHA, so user input never reaches git diff."""
+    # A leading "-" would be read by git as an option
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./~^-]*", ref):
+        raise SystemExit(f"❌ Invalid git reference: {ref!r}")
     result = subprocess.run(
-        ["git", "-C", REPO_ROOT, "diff", "--quiet", ref, "--", ADDONS[addon_name]["root"]]
+        ["git", "-C", REPO_ROOT, "rev-parse", "--verify", "--quiet", "--end-of-options", f"{ref}^{{commit}}"],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        raise SystemExit(f"❌ Unknown git reference: {ref!r}")
+    return result.stdout.strip()
+
+def changed_since(addon_name: str, commit: str) -> bool:
+    result = subprocess.run(
+        ["git", "-C", REPO_ROOT, "diff", "--quiet", commit, "--", ADDONS[addon_name]["root"]]
     )
     if result.returncode not in (0, 1):
-        raise SystemExit(f"❌ git diff against '{ref}' failed")
+        raise SystemExit(f"❌ git diff against {commit} failed")
     return result.returncode == 1
 
 def check(addon_name: str) -> None:
     toc_path  = os.path.join(REPO_ROOT, ADDONS[addon_name]["toc"])
-    interface = int(_read_toc_field(toc_path, "Interface"))
-    ids = _fetch_game_version_ids(_cf_token(), interface)
-    print(f"✅ [{addon_name}] token accepted — interface {interface}, game versions: {ids}")
+    interfaces = _read_interfaces(toc_path)
+    ids = _fetch_all_game_version_ids(_cf_token(), interfaces)
+    print(f"✅ [{addon_name}] token accepted — interface {interfaces}, game versions: {ids}")
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
@@ -271,7 +333,8 @@ if __name__ == "__main__":
 
     targets = [args.addon] if args.addon else list(ADDONS.keys())
     if args.since:
-        targets = [name for name in targets if changed_since(name, args.since)]
+        commit = resolve_commit(args.since)
+        targets = [name for name in targets if changed_since(name, commit)]
         print(f"Changed since {args.since}: {', '.join(targets) or 'nothing'}")
     errors  = []
 
