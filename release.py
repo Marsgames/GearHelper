@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Release a version: open the pull request to master, then push the tag.
+Release a version: open the pull request to master, push the tag, then create
+the GitHub release.
 Pushing the tag makes the CI publish to CurseForge.
 
 USAGE
@@ -111,6 +112,9 @@ def main() -> None:
     if not existing:
         run("git", "tag", "-a", tag, "-m", tag, commit)
     run("git", "push", "origin", f"refs/tags/{tag}")
+    if run("gh", "release", "view", tag, check=False).returncode != 0:
+        run("gh", "release", "create", tag, "--verify-tag", "--title", f"GearHelper {tag}",
+            "--generate-notes", "--notes-start-tag", previous)
     print(f"✅ Tag {tag} pushed. Follow the publication in the GitHub Actions tab.")
 
 
