@@ -42,13 +42,13 @@ function Tests:MyClassHasItsEquippableTypes()
 end
 
 function Tests:MySpecHasNoxxicWeights()
-    local spec = GetSpecialization()
+    local spec = C_SpecializationInfo.GetSpecialization()
     -- Characters without a specialization yet have no weights
     if not spec or spec > GetNumSpecializations() then
         return
     end
 
-    local templates = GearHelper.db.global.templates[GetSpecializationInfo(spec)]
+    local templates = GearHelper.db.global.templates[C_SpecializationInfo.GetSpecializationInfo(spec)]
     IsTrue(templates and templates.NOX)
 end
 

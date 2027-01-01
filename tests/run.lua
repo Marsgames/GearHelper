@@ -1,5 +1,5 @@
 -- Minimal test runner, no dependency. From the repository root: lua tests/run.lua
-local files = {"tests/test_toolbox.lua", "tests/test_update_notification.lua", "tests/test_item_tooltip.lua"}
+local files = {"tests/test_toolbox.lua", "tests/test_update_notification.lua", "tests/test_item_tooltip.lua", "tests/test_audit_fixes.lua"}
 local passed, failed = 0, 0
 
 function test(name, body)
