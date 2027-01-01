@@ -22,6 +22,11 @@ local function AskIfHeNeed(link, sendTo)
         unitLocale = "enUS"
     end
 
+    -- Regions without their own messages (enGB...) get the English ones
+    if not GearHelper.db.global.messages[unitLocale] then
+        unitLocale = "enUS"
+    end
+
     StaticPopupDialogs["AskIfHeNeed"] = {
         text = GearHelper.locals["demande1"] .. lienPerso .. GearHelper.locals["demande2"] .. itemLink .. " ?",
         button1 = GearHelper.locals["yes"],
@@ -34,8 +39,8 @@ local function AskIfHeNeed(link, sendTo)
             local rep2 = GearHelper.db.global.messages[unitLocale].rep2 or ""
             local msgRep = rep .. GearHelper.locals["maLangue" .. unitLocale] .. rep2
 
-            SendChatMessage(msg, "WHISPER", nil, sendTo)
-            SendChatMessage(msgRep, "WHISPER", nil, sendTo)
+            C_ChatInfo.SendChatMessage(msg, "WHISPER", nil, sendTo)
+            C_ChatInfo.SendChatMessage(msgRep, "WHISPER", nil, sendTo)
             StaticPopup_Hide("AskIfHeNeed")
         end,
         timeout = 0,

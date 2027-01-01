@@ -28,6 +28,11 @@ end
 function GHToolbox:GetClassColor(classFileName)
     local color = RAID_CLASS_COLORS[classFileName]
 
+    -- The class is unknown once the player has left the group
+    if not color then
+        return ""
+    end
+
     return "|c" .. color.colorStr
 end
 

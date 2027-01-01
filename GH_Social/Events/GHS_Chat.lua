@@ -1,4 +1,8 @@
 local function TryAutoInvite(msg, sender)
+    if GH_Social:IsSecret(msg, sender) then
+        return
+    end
+
     if not GH_Social.db.profile.autoInvite or not msg or GH_Social:IsMe(sender) then
         return
     end

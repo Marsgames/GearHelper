@@ -13,7 +13,7 @@ function GH_Social:CreateLfrButtons(frameParent)
         local _, availableForPlayer = IsLFGDungeonJoinable(id)
 
         if not buttons[id] and availableForPlayer then
-            local button = CreateFrame("CheckButton", frameParent:GetName() .. "GHLfrButtons" .. tostring(id), frameParent, "SpellBookSkillLineTabTemplate")
+            local button = CreateFrame("CheckButton", frameParent:GetName() .. "GHLfrButtons" .. tostring(id), frameParent, "RightSideTabTemplate")
 
             if frameParent.lastButton then
                 button:SetPoint("TOPLEFT", frameParent.lastButton, "BOTTOMLEFT", 0, -15)

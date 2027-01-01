@@ -34,7 +34,7 @@ function GearHelper:GetStatFromActiveTemplate(statName)
     end
 
     if (self.db.profile.weightTemplate == "NOX" or self.db.profile.weightTemplate == "NOX_ByDefault") then
-        local currentSpec = GetSpecializationInfo(GetSpecialization())
+        local currentSpec = C_SpecializationInfo.GetSpecializationInfo(C_SpecializationInfo.GetSpecialization())
 
         if (SpecShouldBeIgnored(currentSpec)) then
             return 0
@@ -70,7 +70,7 @@ function GearHelper:SetStatToActiveTemplate(statName, value)
     value = tonumber(value) or 0
 
     if (self.db.profile.weightTemplate == "NOX" or self.db.profile.weightTemplate == "NOX_ByDefault") then
-        local currentSpec = GetSpecializationInfo(GetSpecialization())
+        local currentSpec = C_SpecializationInfo.GetSpecializationInfo(C_SpecializationInfo.GetSpecialization())
         self.db.global.templates[currentSpec]["NOX"][statName] = value
     else
         self.db.profile.CW[self.db.profile.weightTemplate][statName] = value

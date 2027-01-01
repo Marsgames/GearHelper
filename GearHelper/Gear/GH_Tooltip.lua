@@ -65,9 +65,9 @@ function GearHelper:GenerateTooltipSettings(result)
 end
 
 function GearHelper:GetTooltipDataForItem(itemLink)
-    local spec = GetSpecialization()
+    local spec = C_SpecializationInfo.GetSpecialization()
     local classID = select(3, UnitClass("player"))
-    local specID = GetSpecializationInfo(spec, nil, nil, nil, UnitSex("player"))
+    local specID = C_SpecializationInfo.GetSpecializationInfo(spec, nil, nil, nil, UnitSex("player"))
 
     local tooltipData = C_TooltipInfo.GetHyperlink(itemLink, classID, specID)
 

@@ -36,9 +36,9 @@ function GearHelper:OnEnable()
     print(GHToolbox:ColorizeString(self.locals["merci"], "LightGreen"))
     GHEvents:RegisterEvents()
     self:HookItemTooltip()
-    self:HookMoneyTooltip()
     self:HookBagOpen()
     self:HookQuestRewards()
+    self:HookCharacterFrame()
 end
 
 function GearHelper:OnDisable()

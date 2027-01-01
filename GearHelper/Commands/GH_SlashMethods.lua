@@ -31,10 +31,19 @@ function GearHelper:SlashCw()
 end
 
 function GearHelper:SlashReset()
-    GearHelper.db.profileKeys = nil
-    GearHelper.db.global = nil
-    GearHelper.db.profiles = nil
-    GearHelper.db = nil
+    -- Custom templates are typed by hand: they survive the reset, for every profile
+    local templates = {}
+    for name, profile in pairs(GearHelper.db.sv.profiles or {}) do
+        templates[name] = profile.CW
+    end
+
+    GearHelper.db:ResetDB()
+
+    GearHelper.db.sv.profiles = GearHelper.db.sv.profiles or {}
+    for name, custom in pairs(templates) do
+        GearHelper.db.sv.profiles[name] = GearHelper.db.sv.profiles[name] or {}
+        GearHelper.db.sv.profiles[name].CW = custom
+    end
     ReloadUI()
 end
 
@@ -64,7 +73,7 @@ function GearHelper:SlashDebug()
 end
 
 function GearHelper:SlashResetDebug()
-    GearHelper.db.profile.debug = GearHelper.defaultSettings.debug
+    GearHelper.db.profile.debug = CopyTable(GearHelper.defaultSettings.profile.debug)
     securecall(GHOptions.GenerateOptions)
 end
 
