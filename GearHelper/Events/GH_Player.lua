@@ -50,6 +50,21 @@ function GHEvents:PLAYER_REGEN_ENABLED()
     GearHelper:TriggerAutoEquip()
 end
 
+-- Item stats depend on the specialization: read them again
+function GHEvents:PLAYER_SPECIALIZATION_CHANGED(unit)
+    if unit ~= "player" then
+        return
+    end
+
+    for _, item in pairs(GearHelperVars.charInventory) do
+        item.stats = {}
+    end
+
+    -- Rebuilds the bag items, the character scores and the bag arrows
+    GHEvents:BAG_UPDATE_DELAYED()
+    GearHelper:UpdateCharacterScores()
+end
+
 function GHEvents:UNIT_INVENTORY_CHANGED(target)
     if target ~= "player" then
         do

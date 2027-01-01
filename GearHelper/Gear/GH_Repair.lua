@@ -35,7 +35,7 @@ function GearHelper:RepairEquipment()
     else -- if 2 == ghRepair then
         if
             (nil == canRepairWithGuild) or -- Player cannot use guild to repair
-                (tonumber(canRepairWithGuild) < price) or -- Player canot use enough guild money to repair
+                (canRepairWithGuild ~= -1 and canRepairWithGuild < price) or -- -1 means no withdrawal limit -- Player canot use enough guild money to repair
                 (guildGolds < price)
          then -- Guild has not enough money to repair
             if ownedGolds < price then -- Player cannot repair by himself

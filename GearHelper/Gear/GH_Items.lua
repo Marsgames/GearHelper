@@ -51,8 +51,23 @@ function GHItem:CreateEmpty()
     return self:Create(nil)
 end
 
+-- "+1,234" -> "+1234", whatever the client uses to group digits
+local function RemoveThousandsSeparators(text)
+    local separator = (LARGE_NUMBER_SEPERATOR or ","):gsub("%p", "%%%0")
+    if separator == "" then
+        return text
+    end
+
+    local count
+    repeat
+        text, count = text:gsub("(%d)" .. separator .. "(%d%d%d)", "%1%2")
+    until count == 0
+
+    return text
+end
+
 local function GetBasicStatFromLine(line)
-    local idxStart, _, statValue, statName = string.find(line.leftText, "+(%d+) (.+)")
+    local idxStart, _, statValue, statName = string.find(RemoveThousandsSeparators(line.leftText), "+(%d+) (.+)")
 
     if idxStart then
         return statName, statValue
@@ -63,7 +78,7 @@ end
 
 local function GetArmorFromLine(line)
     local fixedArmorTemplate = ARMOR_TEMPLATE:gsub("%%s", "(%%d+)")
-    local idxStartArmor, _, statValueArmor, _ = string.find(line.leftText, fixedArmorTemplate)
+    local idxStartArmor, _, statValueArmor, _ = string.find(RemoveThousandsSeparators(line.leftText), fixedArmorTemplate)
 
     if idxStartArmor then
         return ARMOR, statValueArmor
@@ -73,8 +88,8 @@ local function GetArmorFromLine(line)
 end
 
 local function GetDPSFromLine(line)
-    local fixedDPSTemplate = DPS_TEMPLATE:gsub("%(", ""):gsub("%)", ""):gsub("%%s", "(%%d+,*%%d*)")
-    local idxStartDPS, _, statValueDPS, _ = string.find(line.leftText, fixedDPSTemplate)
+    local fixedDPSTemplate = DPS_TEMPLATE:gsub("%(", ""):gsub("%)", ""):gsub("%%s", "(%%d[%%d.,]*)")
+    local idxStartDPS, _, statValueDPS, _ = string.find(RemoveThousandsSeparators(line.leftText), fixedDPSTemplate)
 
     if idxStartDPS then
         local formattedValue = statValueDPS:gsub(",", ".")
@@ -161,14 +176,14 @@ function GHItem:IsEquippableByMe()
     if self.levelRequired > myLevel then
         GearHelper:Print("IsEquippableByMe - Required level not met", "item")
         return false
-    elseif self.equipLoc == "INVTYPE_FINGER" or self.equipLoc == "INVTYPE_NECK" or self.equipLoc == "INVTYPE_TRINKET" or self.equipLoc == "INVTYPE_CLOAK" and self.subType == MISCELLANEOUS or self.subType == ITEM_TYPES_EQUIPPABLE_BY_CLASS.PRIEST.Tissu then -- Things that any class can equip
+    elseif self.equipLoc == "INVTYPE_FINGER" or self.equipLoc == "INVTYPE_NECK" or self.equipLoc == "INVTYPE_TRINKET" or self.equipLoc == "INVTYPE_CLOAK" then -- Things that any class can equip
         return true
     else
         local isEquippable = false
 
         -- TODO: Find a better way to do this
         -- Assassination Rogues can only wear daggers
-        if myClass == "ROGUE" and GetSpecialization() == 1 then
+        if myClass == "ROGUE" and C_SpecializationInfo.GetSpecialization() == 1 then
             -- if subtype is not "Cuir", "Dague", or "Dagues" return false
             if self.subType ~= ITEM_TYPES_EQUIPPABLE_BY_CLASS[myClass].Cuir and self.subType ~= ITEM_TYPES_EQUIPPABLE_BY_CLASS[myClass].Dague and self.subType ~= ITEM_TYPES_EQUIPPABLE_BY_CLASS[myClass].Dagues then
                 return false

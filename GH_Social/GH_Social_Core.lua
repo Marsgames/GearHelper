@@ -64,6 +64,11 @@ function GH_Social:RefreshBossTracking()
     self:UpdateSelectCursor()
 end
 
+-- During chat lockdown the text and the sender are secret values that addons cannot read
+function GH_Social:IsSecret(msg, sender)
+    return issecretvalue ~= nil and (issecretvalue(msg) or issecretvalue(sender))
+end
+
 function GH_Social:IsMe(sender)
     return Ambiguate(sender or "", "none") == UnitName("player")
 end
@@ -77,7 +82,7 @@ function GH_Social:SetInviteMessage(newMessage)
 end
 
 function GH_Social:ShowMessageSMN(channel, sender, msg)
-    if not self.db.profile.sayMyName or not msg or self:IsMe(sender) then
+    if not self.db.profile.sayMyName or self:IsSecret(msg, sender) or not msg or self:IsMe(sender) then
         return
     end
 

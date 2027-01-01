@@ -57,7 +57,6 @@ GearHelper.defaultSettings = {
         defaultWeightForStat = 1
     },
     global = {
-        SellPrices = {},
         -- myNames = "",
         messages = {
             enUS = {
@@ -523,8 +522,8 @@ ITEM_TYPES_EQUIPPABLE_BY_CLASS = {
     }
 }
 
-ITEM_UPGRADE_TOOLTIP_BORDER = {r = 0, g = 255, b = 150}
-ITEM_DOWNGRADE_TOOLTIP_BORDER = {r = 255, g = 0, b = 0}
+ITEM_UPGRADE_TOOLTIP_BORDER = {r = 0, g = 1, b = 150 / 255} -- same green as the "better" text
+ITEM_DOWNGRADE_TOOLTIP_BORDER = {r = 1, g = 0, b = 0}
 ITEM_EQUAL_TOOLTIP_BORDER = FACTION_YELLOW_COLOR
 
 GearHelper.colorsName = {

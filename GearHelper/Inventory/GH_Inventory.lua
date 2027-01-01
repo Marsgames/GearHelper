@@ -10,13 +10,13 @@ end
 
 function GearHelper:GetSlotsByEquipLoc(equipLoc)
     local equipSlots = {}
-    local canDualWield = securecall(IsPlayerSpell, 674) --Dual Wield spellId
+    local canDualWield = securecall(C_SpellBook.IsSpellKnown, 674) --Dual Wield spellId
 
     GearHelper:Print("GetSlotsByEquipLoc - Player can dual wield ? " .. tostring(canDualWield), "inventory")
 
     if
         canDualWield and
-            ((equipLoc == "INVTYPE_2HWEAPON" and securecall(IsPlayerSpell, 46917)) or --Titan's Grip War Fury spellId
+            ((equipLoc == "INVTYPE_2HWEAPON" and securecall(C_SpellBook.IsSpellKnown, 46917)) or --Titan's Grip War Fury spellId
                 equipLoc == "INVTYPE_WEAPON")
      then
         GearHelper:Print("GetSlotsByEquipLoc - Player can dual wield and it's a " .. equipLoc, "inventory")
